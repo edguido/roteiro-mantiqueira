@@ -1,5 +1,5 @@
 {
-  "versao": "2026-12-06",
+  "versao": 6,
   "lugares": {
     "sp": {
       "nome": "São Paulo",
@@ -49,7 +49,8 @@
       "endereco": "Rua Pedro Ferrari, 300",
       "telefone": "+551936619190",
       "links": {
-        "site": "https://www.vinicolaguaspari.com.br"
+        "site": "https://www.vinicolaguaspari.com.br",
+        "instagram": "https://www.instagram.com/vinicolaguaspari/"
       },
       "foto": "Guaspari vinícola"
     },
@@ -97,7 +98,11 @@
       "fazer": "Arroz de pato, polenta de moinho de pedra e o \"wine o'clock\": 3 petiscos e uma garrafa para dois.",
       "preco": "R$ 120–250 por pessoa (estimativa)",
       "reserva": "Recomendável, costuma lotar",
-      "foto": "wine terrace dinner"
+      "foto": "wine terrace dinner",
+      "links": {
+        "instagram": "https://www.instagram.com/vinicolamerum/",
+        "site": "https://vinicolamerum.com.br"
+      }
     },
     "casa-geraldo": {
       "nome": "Casa Geraldo",
@@ -110,7 +115,10 @@
       "fazer": "Tour Prata: história, caminhada no vinhedo e 6 vinhos com azeite e queijos mineiros. Depois, almoço harmonizado de 4 tempos.",
       "preco": "R$ 200–350 por pessoa (estimativa)",
       "reserva": "Sim",
-      "foto": "Andradas Minas Gerais vinícola"
+      "foto": "Andradas Minas Gerais vinícola",
+      "links": {
+        "site": "https://www.casageraldo.com"
+      }
     },
     "stella-valentino": {
       "nome": "Stella Valentino",
@@ -123,7 +131,11 @@
       "fazer": "Caminhada no vinhedo e prova do Sauvignon Blanc Lonoris, do rosé Malus, do Syrah Modestus e do Tempranillo Angelus.",
       "preco": "R$ 60–150 por pessoa (estimativa)",
       "reserva": "Combinar antes",
-      "foto": "vineyard Minas Gerais"
+      "foto": "vineyard Minas Gerais",
+      "links": {
+        "instagram": "https://www.instagram.com/vinicolastellavalentino/",
+        "site": "https://www.stellavalentino.com.br"
+      }
     },
     "ver-o-vento": {
       "nome": "Pousada Ver o Vento",
@@ -209,7 +221,11 @@
       "reserva": "Sim, para a visita",
       "endereco": "Estrada Sertão do Cantagalo, km 7,5",
       "acesso": "Estrada de terra",
-      "foto": "vinhedo pôr do sol serra"
+      "foto": "vinhedo pôr do sol serra",
+      "links": {
+        "instagram": "https://www.instagram.com/vinicolaartesa/",
+        "site": "https://vinicolaartesa.com.br"
+      }
     },
     "oliq": {
       "nome": "Oliq Azeite",
@@ -222,7 +238,11 @@
       "fazer": "Tour no olival e degustação de azeites extravirgens e aromatizados. Restaurante com cardápio sazonal.",
       "preco": "R$ 80–150 por pessoa (estimativa)",
       "reserva": "Sim",
-      "foto": "olival oliveiras Mantiqueira"
+      "foto": "olival oliveiras Mantiqueira",
+      "links": {
+        "instagram": "https://www.instagram.com/oliq_azeite/",
+        "site": "https://www.oliq.com.br"
+      }
     },
     "villa-santa-maria": {
       "nome": "Vinícola Villa Santa Maria",
@@ -235,7 +255,10 @@
       "fazer": "Almoço harmonizado de 3 ou 5 tempos na varanda e aula de degustação com 5 vinhos Brandina, terminando com hidromel.",
       "preco": "R$ 250–450 por pessoa (estimativa)",
       "reserva": "Sim, lota nos fins de semana",
-      "foto": "Pedra do Baú São Bento do Sapucaí"
+      "foto": "Pedra do Baú São Bento do Sapucaí",
+      "links": {
+        "instagram": "https://www.instagram.com/vinicolavillasantamaria/"
+      }
     },
     "queijos-bau": {
       "nome": "Queijos do Baú",
@@ -245,7 +268,10 @@
       "lng": -45.731,
       "precisao": "cidade",
       "descricao": "Queijaria artesanal de queijos curados que combinam com os vinhos da região.",
-      "foto": "queijo curado artesanal"
+      "foto": "queijo curado artesanal",
+      "links": {
+        "instagram": "https://www.instagram.com/queijodobau/"
+      }
     },
     "maria-da-fe": {
       "nome": "Maria da Fé",
@@ -268,7 +294,11 @@
       "descricao": "Degustação com paisagem de serra e pôr do sol, na Estrada da Serraria.",
       "preco": "R$ 80–180 por pessoa (estimativa)",
       "reserva": "Por WhatsApp",
-      "foto": "vineyard mountains Brazil"
+      "foto": "vineyard mountains Brazil",
+      "links": {
+        "instagram": "https://www.instagram.com/vinicolalorenzo/",
+        "site": "https://www.vinicolalorenzo.com.br"
+      }
     },
     "recanto-leao": {
       "nome": "Recanto do Leão",
@@ -295,7 +325,11 @@
       "fazer": "Do leite à degustação na fazenda.",
       "preco": "R$ 0–60 + compras",
       "reserva": "Combinar por WhatsApp na semana anterior",
-      "foto": "queijo artesanal Alagoa"
+      "foto": "queijo artesanal Alagoa",
+      "links": {
+        "instagram": "https://www.instagram.com/queijodalagoamg/",
+        "site": "https://www.queijodalagoa.com.br"
+      }
     },
     "jaime-gino": {
       "nome": "Queijaria Jaime Gino",

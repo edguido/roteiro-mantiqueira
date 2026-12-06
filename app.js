@@ -1,4 +1,4 @@
-const APP_VERSAO = "5 · 6 dez 2026";
+const APP_VERSAO = "6 · 6 dez 2026";
 const TIPOS = {
   vinicola: { rotulo: "Vinícola", cor: "var(--bordo)", hex: "#6E2639" },
   wine_bar: { rotulo: "Wine bar", cor: "var(--terracota)", hex: "#B5603A" },
@@ -12,6 +12,7 @@ const TIPOS = {
   origem: { rotulo: "Partida", cor: "var(--ink)", hex: "#2B211B" },
 };
 const ICON = {
+  ig: '<svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.6"/></svg>',
   car: '<svg viewBox="0 0 24 24"><path d="M5 16h14M6 16l1.5-5h9L18 16M7 19v-3M17 19v-3M8.5 11 10 7h4l1.5 4"/></svg>',
   check: '<svg viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></svg>',
   close: '<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>',
@@ -348,6 +349,19 @@ function viewMais() {
 }
 
 /* ---------- Ficha ---------- */
+/* Instagram oficial: embed do próprio Instagram, só com internet (nada é copiado nem guardado offline) */
+function igEmbedURL(p) {
+  if (p.instagramPost) return p.instagramPost.replace(/\/?$/, "/") + "embed/captioned/";
+  return p.links.instagram.replace(/\/?$/, "/") + "embed/";
+}
+function igBloco(p) {
+  if (!p.links?.instagram) return "";
+  const handle = p.links.instagram.replace(/\/$/, "").split("/").pop();
+  const corpo = navigator.onLine
+    ? `<iframe class="ig-frame" src="${esc(igEmbedURL(p))}" loading="lazy" title="Instagram de ${esc(p.nome)}" referrerpolicy="strict-origin-when-cross-origin" allowtransparency="true"></iframe>`
+    : `<p class="ig-off">Sem internet agora. As publicações aparecem aqui quando você estiver online.</p>`;
+  return `<section class="ig"><h3>${ICON.ig}<span>Instagram oficial · @${esc(handle)}</span></h3>${corpo}</section>`;
+}
 function abrirFicha(id) {
   const p = lugar(id); if (!p.nome) return;
   const t = tipo(p.tipo);
@@ -366,9 +380,11 @@ function abrirFicha(id) {
           <a class="btn" href="${gmapsLugar(p)}" target="_blank" rel="noopener">${ICON.map}Google Maps</a>
           <a class="btn" href="${amapsLugar(p)}" target="_blank" rel="noopener">Apple Maps</a>
           ${p.links?.site ? `<a class="btn" href="${esc(p.links.site)}" target="_blank" rel="noopener">${ICON.link}Site oficial</a>` : `<a class="btn" href="https://www.google.com/search?q=${encodeURIComponent(p.nome + " " + p.cidade)}" target="_blank" rel="noopener">${ICON.link}Buscar site</a>`}
+          ${p.links?.instagram ? `<a class="btn" href="${esc(p.links.instagram)}" target="_blank" rel="noopener">${ICON.ig}Ver no Instagram</a>` : ""}
           ${p.telefone ? `<a class="btn" href="tel:${p.telefone}">${ICON.phone}Ligar</a>` : ""}
         </div>
         ${linhas.length ? `<dl class="info">${linhas.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>` : ""}
+        ${igBloco(p)}
         ${p.precisao && p.precisao !== "exata" ? `<p class="credit-line">Localização no mapa ${p.precisao === "cidade" ? "pelo centro da cidade" : "aproximada"}.</p>` : ""}
         ${p.imagem ? `<p class="credit-line">${creditoFoto(p.imagem)}</p>` : ""}
       </div>
