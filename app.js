@@ -1,4 +1,4 @@
-const APP_VERSAO = "4 · 6 dez 2026";
+const APP_VERSAO = "5 · 6 dez 2026";
 const TIPOS = {
   vinicola: { rotulo: "Vinícola", cor: "var(--bordo)", hex: "#6E2639" },
   wine_bar: { rotulo: "Wine bar", cor: "var(--terracota)", hex: "#B5603A" },

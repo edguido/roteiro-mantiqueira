@@ -1,146 +1,752 @@
 {
   "versao": "2026-12-06",
   "lugares": {
-    "sp": { "nome": "São Paulo", "cidade": "São Paulo, SP", "tipo": "origem", "lat": -23.5505, "lng": -46.6333 },
-    "canto-vinhedo": { "nome": "Hospedaria Canto do Vinhedo", "cidade": "Espírito Santo do Pinhal, SP", "tipo": "hospedagem", "lat": -22.180, "lng": -46.740, "precisao": "aproximada",
+    "sp": {
+      "nome": "São Paulo",
+      "cidade": "São Paulo, SP",
+      "tipo": "origem",
+      "lat": -23.5505,
+      "lng": -46.6333
+    },
+    "canto-vinhedo": {
+      "nome": "Hospedaria Canto do Vinhedo",
+      "cidade": "Espírito Santo do Pinhal, SP",
+      "tipo": "hospedagem",
+      "lat": -22.18,
+      "lng": -46.74,
+      "precisao": "aproximada",
       "descricao": "Hospedaria com a nota máxima do Booking entre centenas de avaliações. Base econômica e bem localizada para as vinícolas de Pinhal e Andradas.",
-      "nota": 10, "avaliacoes": 313, "preco": "Diária casal a partir de ~R$ 270", "reserva": "Booking", "foto": "Espírito Santo do Pinhal vinhedo" },
-    "almeida-barreto": { "nome": "Wine bar Casa Almeida Barreto", "cidade": "Espírito Santo do Pinhal, SP", "tipo": "wine_bar", "lat": -22.191, "lng": -46.748, "precisao": "cidade",
+      "nota": 10,
+      "avaliacoes": 313,
+      "preco": "Diária casal a partir de ~R$ 270",
+      "reserva": "Booking",
+      "foto": "Espírito Santo do Pinhal vinhedo"
+    },
+    "almeida-barreto": {
+      "nome": "Wine bar Casa Almeida Barreto",
+      "cidade": "Espírito Santo do Pinhal, SP",
+      "tipo": "wine_bar",
+      "lat": -22.191,
+      "lng": -46.748,
+      "precisao": "cidade",
       "descricao": "O bar da vinícola no centro da cidade, com o portfólio completo da casa e noites de jazz e vinil. A fazenda ainda não recebe visitas.",
-      "preco": "R$ 100–200 por pessoa (estimativa)", "reserva": "Não precisa", "foto": "wine bar glasses" },
-    "guaspari": { "nome": "Vinícola Guaspari", "cidade": "Espírito Santo do Pinhal, SP", "tipo": "vinicola", "lat": -22.200, "lng": -46.730, "precisao": "aproximada",
+      "preco": "R$ 100–200 por pessoa (estimativa)",
+      "reserva": "Não precisa",
+      "foto": "wine bar glasses"
+    },
+    "guaspari": {
+      "nome": "Vinícola Guaspari",
+      "cidade": "Espírito Santo do Pinhal, SP",
+      "tipo": "vinicola",
+      "lat": -22.2,
+      "lng": -46.73,
+      "precisao": "aproximada",
       "descricao": "Antiga fazenda de café que virou a vinícola mais premiada da Mantiqueira. O Syrah Vista da Serra foi capa da revista Decanter. Vinhedos com vista para a serra e um lago cercado de palmeiras.",
       "fazer": "Menu Guaspari: café com petit fours, tour no vinhedo e na cantina e almoço sazonal de 5 tempos. Mais em conta: Degustação Vista, com as linhas Vista e Terroir e bruschettas.",
-      "preco": "Degustação Vista R$ 348 · Menu Guaspari R$ 598 (por pessoa)", "reserva": "Mínimo 48h antes · enoturismo@vinicolaguaspari.com.br · (19) 3661-9190",
-      "horario": "Todos os dias, 9h–18h", "endereco": "Rua Pedro Ferrari, 300", "telefone": "+551936619190",
-      "links": { "site": "https://www.vinicolaguaspari.com.br" }, "foto": "Guaspari vinícola" },
-    "museu-cafe": { "nome": "Museu do Café", "cidade": "Espírito Santo do Pinhal, SP", "tipo": "atracao", "lat": -22.191, "lng": -46.748, "precisao": "cidade",
-      "descricao": "Conta a história do café que fez a riqueza de Pinhal antes do vinho, com visitas guiadas.", "foto": "fazenda de café São Paulo" },
-    "pico-gaviao": { "nome": "Pico do Gavião", "cidade": "Andradas, MG", "tipo": "mirante", "lat": -22.000, "lng": -46.560, "precisao": "aproximada",
+      "preco": "Degustação Vista R$ 348 · Menu Guaspari R$ 598 (por pessoa)",
+      "reserva": "Mínimo 48h antes · enoturismo@vinicolaguaspari.com.br · (19) 3661-9190",
+      "horario": "Todos os dias, 9h–18h",
+      "endereco": "Rua Pedro Ferrari, 300",
+      "telefone": "+551936619190",
+      "links": {
+        "site": "https://www.vinicolaguaspari.com.br"
+      },
+      "foto": "Guaspari vinícola"
+    },
+    "museu-cafe": {
+      "nome": "Museu do Café",
+      "cidade": "Espírito Santo do Pinhal, SP",
+      "tipo": "atracao",
+      "lat": -22.191,
+      "lng": -46.748,
+      "precisao": "cidade",
+      "descricao": "Conta a história do café que fez a riqueza de Pinhal antes do vinho, com visitas guiadas.",
+      "foto": "fazenda de café São Paulo"
+    },
+    "pico-gaviao": {
+      "nome": "Pico do Gavião",
+      "cidade": "Andradas, MG",
+      "tipo": "mirante",
+      "lat": -22.0,
+      "lng": -46.56,
+      "precisao": "aproximada",
       "descricao": "Mirante a 1.663 m, um dos melhores pontos de voo livre do Brasil. Fim de tarde com parapentes no céu e vista para o sul de Minas.",
-      "fazer": "Caminhadas curtas no topo e observação de voo livre.", "preco": "R$ 10 por pessoa (crianças até 12 e maiores de 60 não pagam)",
-      "horario": "Todos os dias, 8h–18h", "acesso": "Último trecho em estrada de terra; 4x4 indicado com chuva", "telefone": "+553532261502", "foto": "Pico do Gavião Andradas" },
-    "merum": { "nome": "Merum", "cidade": "Espírito Santo do Pinhal, SP", "tipo": "restaurante", "lat": -22.190, "lng": -46.750, "precisao": "aproximada",
+      "fazer": "Caminhadas curtas no topo e observação de voo livre.",
+      "preco": "R$ 10 por pessoa (crianças até 12 e maiores de 60 não pagam)",
+      "horario": "Todos os dias, 8h–18h",
+      "acesso": "Último trecho em estrada de terra; 4x4 indicado com chuva",
+      "telefone": "+553532261502",
+      "foto": "Pico do Gavião Andradas",
+      "imagem": {
+        "src": "https://upload.wikimedia.org/wikipedia/commons/d/d9/Pico_do_Gavi%C3%A3o.jpg",
+        "autor": "Jeanbovo82",
+        "licenca": "CC BY-SA 4.0",
+        "pagina": "https://commons.wikimedia.org/wiki/File:Pico_do_Gavi%C3%A3o.jpg",
+        "legenda": "Pico do Gavião",
+        "aprovada": "2026-12-06"
+      }
+    },
+    "merum": {
+      "nome": "Merum",
+      "cidade": "Espírito Santo do Pinhal, SP",
+      "tipo": "restaurante",
+      "lat": -22.19,
+      "lng": -46.75,
+      "precisao": "aproximada",
       "descricao": "Terraços abertos do café da manhã ao pôr do sol, cozinha da chef Lucia Sequerra e uma carta com vinhos de vários produtores da região.",
-      "fazer": "Arroz de pato, polenta de moinho de pedra e o \"wine o'clock\": 3 petiscos e uma garrafa para dois.", "preco": "R$ 120–250 por pessoa (estimativa)", "reserva": "Recomendável, costuma lotar", "foto": "wine terrace dinner" },
-    "casa-geraldo": { "nome": "Casa Geraldo", "cidade": "Andradas, MG", "tipo": "vinicola", "lat": -22.080, "lng": -46.580, "precisao": "aproximada",
+      "fazer": "Arroz de pato, polenta de moinho de pedra e o \"wine o'clock\": 3 petiscos e uma garrafa para dois.",
+      "preco": "R$ 120–250 por pessoa (estimativa)",
+      "reserva": "Recomendável, costuma lotar",
+      "foto": "wine terrace dinner"
+    },
+    "casa-geraldo": {
+      "nome": "Casa Geraldo",
+      "cidade": "Andradas, MG",
+      "tipo": "vinicola",
+      "lat": -22.08,
+      "lng": -46.58,
+      "precisao": "aproximada",
       "descricao": "Vinícola familiar fundada em 1969, hoje um complexo com mais de 60 rótulos, restaurante e espumantes feitos em autoclave.",
       "fazer": "Tour Prata: história, caminhada no vinhedo e 6 vinhos com azeite e queijos mineiros. Depois, almoço harmonizado de 4 tempos.",
-      "preco": "R$ 200–350 por pessoa (estimativa)", "reserva": "Sim", "foto": "Andradas Minas Gerais vinícola" },
-    "stella-valentino": { "nome": "Stella Valentino", "cidade": "Andradas, MG", "tipo": "vinicola", "lat": -22.070, "lng": -46.570, "precisao": "aproximada",
+      "preco": "R$ 200–350 por pessoa (estimativa)",
+      "reserva": "Sim",
+      "foto": "Andradas Minas Gerais vinícola"
+    },
+    "stella-valentino": {
+      "nome": "Stella Valentino",
+      "cidade": "Andradas, MG",
+      "tipo": "vinicola",
+      "lat": -22.07,
+      "lng": -46.57,
+      "precisao": "aproximada",
       "descricao": "Pequena vinícola dedicada ao Tempranillo. Quem conduz a degustação é o próprio dono, José Procópio Stella.",
       "fazer": "Caminhada no vinhedo e prova do Sauvignon Blanc Lonoris, do rosé Malus, do Syrah Modestus e do Tempranillo Angelus.",
-      "preco": "R$ 60–150 por pessoa (estimativa)", "reserva": "Combinar antes", "foto": "vineyard Minas Gerais" },
-    "ver-o-vento": { "nome": "Pousada Ver o Vento", "cidade": "Gonçalves, MG", "tipo": "hospedagem", "lat": -22.660, "lng": -45.850, "precisao": "aproximada",
-      "descricao": "Chalés com lareira a 1.700 m de altitude, a cerca de 5 km do centro de Gonçalves.", "nota": 9.7, "avaliacoes": 54, "preco": "Consultar", "reserva": "Booking", "foto": "Gonçalves Minas Gerais montanha" },
-    "janelas-tramela": { "nome": "Janelas com Tramela", "cidade": "Gonçalves, MG", "tipo": "restaurante", "lat": -22.656, "lng": -45.855, "precisao": "cidade",
-      "descricao": "No centrinho, comida mineira e música ao vivo, aberto até as 23h.", "fazer": "Picadinho da roça.", "preco": "R$ 60–120 por pessoa (estimativa)", "reserva": "Não precisa", "foto": "comida mineira" },
-    "sete-quedas": { "nome": "Cachoeira Sete Quedas e do Retiro", "cidade": "Gonçalves, MG", "tipo": "cachoeira", "lat": -22.640, "lng": -45.860, "precisao": "aproximada",
+      "preco": "R$ 60–150 por pessoa (estimativa)",
+      "reserva": "Combinar antes",
+      "foto": "vineyard Minas Gerais"
+    },
+    "ver-o-vento": {
+      "nome": "Pousada Ver o Vento",
+      "cidade": "Gonçalves, MG",
+      "tipo": "hospedagem",
+      "lat": -22.66,
+      "lng": -45.85,
+      "precisao": "aproximada",
+      "descricao": "Chalés com lareira a 1.700 m de altitude, a cerca de 5 km do centro de Gonçalves.",
+      "nota": 9.7,
+      "avaliacoes": 54,
+      "preco": "Consultar",
+      "reserva": "Booking",
+      "foto": "Gonçalves Minas Gerais montanha"
+    },
+    "janelas-tramela": {
+      "nome": "Janelas com Tramela",
+      "cidade": "Gonçalves, MG",
+      "tipo": "restaurante",
+      "lat": -22.656,
+      "lng": -45.855,
+      "precisao": "cidade",
+      "descricao": "No centrinho, comida mineira e música ao vivo, aberto até as 23h.",
+      "fazer": "Picadinho da roça.",
+      "preco": "R$ 60–120 por pessoa (estimativa)",
+      "reserva": "Não precisa",
+      "foto": "comida mineira"
+    },
+    "sete-quedas": {
+      "nome": "Cachoeira Sete Quedas e do Retiro",
+      "cidade": "Gonçalves, MG",
+      "tipo": "cachoeira",
+      "lat": -22.64,
+      "lng": -45.86,
+      "precisao": "aproximada",
       "descricao": "Duas cachoeiras na mesma propriedade, com deck, bar e mirante. A do Retiro tem um poço com borda infinita natural.",
-      "fazer": "Trilha curta e leve, com degraus.", "preco": "R$ 20 por pessoa", "acesso": "Estacionamento no local", "foto": "cachoeira Gonçalves Minas" },
-    "sabor-sem-freio": { "nome": "Sabor sem Freio", "cidade": "Gonçalves, MG", "tipo": "restaurante", "lat": -22.645, "lng": -45.862, "precisao": "aproximada",
-      "descricao": "Cozinha mineira autoral do chef Danilo Costa, semifinalista do MasterChef, a 750 m da Cachoeira Sete Quedas.", "preco": "R$ 80–150 por pessoa (estimativa)", "reserva": "Recomendável", "foto": "comida mineira restaurante" },
-    "pioneira": { "nome": "A Pioneira", "cidade": "Gonçalves, MG", "tipo": "queijaria", "lat": -22.656, "lng": -45.855, "precisao": "cidade",
-      "descricao": "Empório no centro para provar queijos mineiros e antepastos.", "preco": "R$ 30–80 (estimativa)", "foto": "queijo minas artesanal" },
-    "artesa": { "nome": "Vinícola Artesã e Wine Bar", "cidade": "Gonçalves, MG", "tipo": "vinicola", "lat": -22.680, "lng": -45.890, "precisao": "aproximada",
+      "fazer": "Trilha curta e leve, com degraus.",
+      "preco": "R$ 20 por pessoa",
+      "acesso": "Estacionamento no local",
+      "foto": "cachoeira Gonçalves Minas",
+      "imagem": {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Cachoeiras_em_Gon%C3%A7alves_-_MG.jpg/1920px-Cachoeiras_em_Gon%C3%A7alves_-_MG.jpg",
+        "autor": "Danilomhadek",
+        "licenca": "CC BY-SA 4.0",
+        "pagina": "https://commons.wikimedia.org/wiki/File:Cachoeiras_em_Gon%C3%A7alves_-_MG.jpg",
+        "legenda": "Cachoeiras em Gonçalves",
+        "aprovada": "2026-12-06"
+      }
+    },
+    "sabor-sem-freio": {
+      "nome": "Sabor sem Freio",
+      "cidade": "Gonçalves, MG",
+      "tipo": "restaurante",
+      "lat": -22.645,
+      "lng": -45.862,
+      "precisao": "aproximada",
+      "descricao": "Cozinha mineira autoral do chef Danilo Costa, semifinalista do MasterChef, a 750 m da Cachoeira Sete Quedas.",
+      "preco": "R$ 80–150 por pessoa (estimativa)",
+      "reserva": "Recomendável",
+      "foto": "comida mineira restaurante"
+    },
+    "pioneira": {
+      "nome": "A Pioneira",
+      "cidade": "Gonçalves, MG",
+      "tipo": "queijaria",
+      "lat": -22.656,
+      "lng": -45.855,
+      "precisao": "cidade",
+      "descricao": "Empório no centro para provar queijos mineiros e antepastos.",
+      "preco": "R$ 30–80 (estimativa)",
+      "foto": "queijo minas artesanal"
+    },
+    "artesa": {
+      "nome": "Vinícola Artesã e Wine Bar",
+      "cidade": "Gonçalves, MG",
+      "tipo": "vinicola",
+      "lat": -22.68,
+      "lng": -45.89,
+      "precisao": "aproximada",
       "descricao": "Vinícola boutique no bairro Cantagalo, com restaurante Sauá, do chef Vitor Pompeu, e um wine bar para o fim de tarde.",
       "fazer": "Visita guiada e degustação de 3 rótulos com queijos artesanais. Taça no wine bar ao pôr do sol.",
-      "preco": "R$ 150–300 por pessoa (estimativa)", "reserva": "Sim, para a visita", "endereco": "Estrada Sertão do Cantagalo, km 7,5", "acesso": "Estrada de terra", "foto": "vinhedo pôr do sol serra" },
-    "oliq": { "nome": "Oliq Azeite", "cidade": "São Bento do Sapucaí, SP", "tipo": "azeite", "lat": -22.660, "lng": -45.760, "precisao": "aproximada",
+      "preco": "R$ 150–300 por pessoa (estimativa)",
+      "reserva": "Sim, para a visita",
+      "endereco": "Estrada Sertão do Cantagalo, km 7,5",
+      "acesso": "Estrada de terra",
+      "foto": "vinhedo pôr do sol serra"
+    },
+    "oliq": {
+      "nome": "Oliq Azeite",
+      "cidade": "São Bento do Sapucaí, SP",
+      "tipo": "azeite",
+      "lat": -22.66,
+      "lng": -45.76,
+      "precisao": "aproximada",
       "descricao": "Mais de 10 mil oliveiras entre 1.200 e 1.800 m de altitude. Aparece na matéria da CNN sobre azeites e queijos da Mantiqueira.",
-      "fazer": "Tour no olival e degustação de azeites extravirgens e aromatizados. Restaurante com cardápio sazonal.", "preco": "R$ 80–150 por pessoa (estimativa)", "reserva": "Sim", "foto": "olival oliveiras Mantiqueira" },
-    "villa-santa-maria": { "nome": "Vinícola Villa Santa Maria", "cidade": "São Bento do Sapucaí, SP", "tipo": "vinicola", "lat": -22.700, "lng": -45.720, "precisao": "aproximada",
+      "fazer": "Tour no olival e degustação de azeites extravirgens e aromatizados. Restaurante com cardápio sazonal.",
+      "preco": "R$ 80–150 por pessoa (estimativa)",
+      "reserva": "Sim",
+      "foto": "olival oliveiras Mantiqueira"
+    },
+    "villa-santa-maria": {
+      "nome": "Vinícola Villa Santa Maria",
+      "cidade": "São Bento do Sapucaí, SP",
+      "tipo": "vinicola",
+      "lat": -22.7,
+      "lng": -45.72,
+      "precisao": "aproximada",
       "descricao": "Cerca de 70 mil videiras em 90 hectares no Vale do Baú, onde nascem os vinhos Brandina.",
       "fazer": "Almoço harmonizado de 3 ou 5 tempos na varanda e aula de degustação com 5 vinhos Brandina, terminando com hidromel.",
-      "preco": "R$ 250–450 por pessoa (estimativa)", "reserva": "Sim, lota nos fins de semana", "foto": "Pedra do Baú São Bento do Sapucaí" },
-    "queijos-bau": { "nome": "Queijos do Baú", "cidade": "São Bento do Sapucaí, SP", "tipo": "queijaria", "lat": -22.689, "lng": -45.731, "precisao": "cidade",
-      "descricao": "Queijaria artesanal de queijos curados que combinam com os vinhos da região.", "foto": "queijo curado artesanal" },
-    "maria-da-fe": { "nome": "Maria da Fé", "cidade": "Maria da Fé, MG", "tipo": "azeite", "lat": -22.308, "lng": -45.375, "precisao": "cidade",
-      "descricao": "A cidade mais fria de Minas e um polo do azeite brasileiro.", "fazer": "Lojas de azeite local e almoço na cidade.", "foto": "Maria da Fé Minas Gerais" },
-    "lorenzo": { "nome": "Vinícola Lorenzo", "cidade": "Maria da Fé, MG", "tipo": "vinicola", "lat": -22.290, "lng": -45.360, "precisao": "aproximada",
-      "descricao": "Degustação com paisagem de serra e pôr do sol, na Estrada da Serraria.", "preco": "R$ 80–180 por pessoa (estimativa)", "reserva": "Por WhatsApp", "foto": "vineyard mountains Brazil" },
-    "recanto-leao": { "nome": "Recanto do Leão", "cidade": "Alagoa, MG", "tipo": "hospedagem", "lat": -22.170, "lng": -44.640, "precisao": "aproximada",
-      "descricao": "Hospedagem simples e muito bem avaliada em Alagoa, a cidade mais alta das Terras Altas da Mantiqueira.", "nota": 9.7, "avaliacoes": 12, "preco": "Diária casal a partir de ~R$ 290", "reserva": "Booking", "foto": "Alagoa Minas Gerais" },
-    "dalagoa": { "nome": "Queijo d'Alagoa", "cidade": "Alagoa, MG", "tipo": "queijaria", "lat": -22.171, "lng": -44.642, "precisao": "cidade",
+      "preco": "R$ 250–450 por pessoa (estimativa)",
+      "reserva": "Sim, lota nos fins de semana",
+      "foto": "Pedra do Baú São Bento do Sapucaí"
+    },
+    "queijos-bau": {
+      "nome": "Queijos do Baú",
+      "cidade": "São Bento do Sapucaí, SP",
+      "tipo": "queijaria",
+      "lat": -22.689,
+      "lng": -45.731,
+      "precisao": "cidade",
+      "descricao": "Queijaria artesanal de queijos curados que combinam com os vinhos da região.",
+      "foto": "queijo curado artesanal"
+    },
+    "maria-da-fe": {
+      "nome": "Maria da Fé",
+      "cidade": "Maria da Fé, MG",
+      "tipo": "azeite",
+      "lat": -22.308,
+      "lng": -45.375,
+      "precisao": "cidade",
+      "descricao": "A cidade mais fria de Minas e um polo do azeite brasileiro.",
+      "fazer": "Lojas de azeite local e almoço na cidade.",
+      "foto": "Maria da Fé Minas Gerais"
+    },
+    "lorenzo": {
+      "nome": "Vinícola Lorenzo",
+      "cidade": "Maria da Fé, MG",
+      "tipo": "vinicola",
+      "lat": -22.29,
+      "lng": -45.36,
+      "precisao": "aproximada",
+      "descricao": "Degustação com paisagem de serra e pôr do sol, na Estrada da Serraria.",
+      "preco": "R$ 80–180 por pessoa (estimativa)",
+      "reserva": "Por WhatsApp",
+      "foto": "vineyard mountains Brazil"
+    },
+    "recanto-leao": {
+      "nome": "Recanto do Leão",
+      "cidade": "Alagoa, MG",
+      "tipo": "hospedagem",
+      "lat": -22.17,
+      "lng": -44.64,
+      "precisao": "aproximada",
+      "descricao": "Hospedagem simples e muito bem avaliada em Alagoa, a cidade mais alta das Terras Altas da Mantiqueira.",
+      "nota": 9.7,
+      "avaliacoes": 12,
+      "preco": "Diária casal a partir de ~R$ 290",
+      "reserva": "Booking",
+      "foto": "Alagoa Minas Gerais"
+    },
+    "dalagoa": {
+      "nome": "Queijo d'Alagoa",
+      "cidade": "Alagoa, MG",
+      "tipo": "queijaria",
+      "lat": -22.171,
+      "lng": -44.642,
+      "precisao": "cidade",
       "descricao": "Queijos de leite cru do Osvaldinho, premiados no Mondial du Fromage 2019, na França. Citado pela CNN.",
-      "fazer": "Do leite à degustação na fazenda.", "preco": "R$ 0–60 + compras", "reserva": "Combinar por WhatsApp na semana anterior", "foto": "queijo artesanal Alagoa" },
-    "jaime-gino": { "nome": "Queijaria Jaime Gino", "cidade": "Alagoa, MG", "tipo": "queijaria", "lat": -22.171, "lng": -44.642, "precisao": "cidade",
-      "descricao": "Casa do Pedra do Segredo, Super Ouro na ExpoQueijo 2025: cremoso, com aroma de abacaxi, maturado por 6 meses.", "reserva": "Combinar antes", "foto": "queijo maturado" },
-    "caure": { "nome": "Fazenda Cauré", "cidade": "Alagoa, MG", "tipo": "azeite", "lat": -22.160, "lng": -44.630, "precisao": "aproximada",
-      "descricao": "Olival com 8 variedades e lagar próprio; cerca de 16 mil litros de azeite em 2025.", "fazer": "Visita ao olival e à fábrica.", "reserva": "Com agendamento", "foto": "oliveiras olival Minas Gerais" },
-    "dona-ines": { "nome": "Restaurante Dona Inês", "cidade": "Alagoa, MG", "tipo": "restaurante", "lat": -22.171, "lng": -44.642, "precisao": "cidade",
-      "descricao": "O chef Rodrigo Inácio prepara o macarrão dentro de um queijo de 15 kg.", "preco": "R$ 70–130 por pessoa (estimativa)", "reserva": "Recomendável", "foto": "massa queijo" },
-    "itaoca": { "nome": "Corredeiras da Itaoca", "cidade": "Alagoa, MG", "tipo": "cachoeira", "lat": -22.180, "lng": -44.650, "precisao": "aproximada",
-      "descricao": "Corredeiras naturais para uma parada rápida antes da estrada.", "foto": "corredeira rio Mantiqueira" }
+      "fazer": "Do leite à degustação na fazenda.",
+      "preco": "R$ 0–60 + compras",
+      "reserva": "Combinar por WhatsApp na semana anterior",
+      "foto": "queijo artesanal Alagoa"
+    },
+    "jaime-gino": {
+      "nome": "Queijaria Jaime Gino",
+      "cidade": "Alagoa, MG",
+      "tipo": "queijaria",
+      "lat": -22.171,
+      "lng": -44.642,
+      "precisao": "cidade",
+      "descricao": "Casa do Pedra do Segredo, Super Ouro na ExpoQueijo 2025: cremoso, com aroma de abacaxi, maturado por 6 meses.",
+      "reserva": "Combinar antes",
+      "foto": "queijo maturado"
+    },
+    "caure": {
+      "nome": "Fazenda Cauré",
+      "cidade": "Alagoa, MG",
+      "tipo": "azeite",
+      "lat": -22.16,
+      "lng": -44.63,
+      "precisao": "aproximada",
+      "descricao": "Olival com 8 variedades e lagar próprio; cerca de 16 mil litros de azeite em 2025.",
+      "fazer": "Visita ao olival e à fábrica.",
+      "reserva": "Com agendamento",
+      "foto": "oliveiras olival Minas Gerais"
+    },
+    "dona-ines": {
+      "nome": "Restaurante Dona Inês",
+      "cidade": "Alagoa, MG",
+      "tipo": "restaurante",
+      "lat": -22.171,
+      "lng": -44.642,
+      "precisao": "cidade",
+      "descricao": "O chef Rodrigo Inácio prepara o macarrão dentro de um queijo de 15 kg.",
+      "preco": "R$ 70–130 por pessoa (estimativa)",
+      "reserva": "Recomendável",
+      "foto": "massa queijo"
+    },
+    "itaoca": {
+      "nome": "Corredeiras da Itaoca",
+      "cidade": "Alagoa, MG",
+      "tipo": "cachoeira",
+      "lat": -22.18,
+      "lng": -44.65,
+      "precisao": "aproximada",
+      "descricao": "Corredeiras naturais para uma parada rápida antes da estrada.",
+      "foto": "corredeira rio Mantiqueira"
+    }
   },
   "roteiros": [
-    { "id": "oeste", "titulo": "Oeste", "subtitulo": "Fim de semana · Rota do vinho", "base": "Espírito Santo do Pinhal", "noites": 2, "carro": "~8h", "custo": "R$ 3.400–4.700", "foto": "Guaspari vinícola",
+    {
+      "id": "oeste",
+      "titulo": "Oeste",
+      "subtitulo": "Fim de semana · Rota do vinho",
+      "base": "Espírito Santo do Pinhal",
+      "noites": 2,
+      "carro": "~8h",
+      "custo": "R$ 3.400–4.700",
+      "foto": "Guaspari vinícola",
       "intro": "Vinhos de inverno premiados, wine bars e o pôr do sol no Pico do Gavião, na divisa entre São Paulo e Minas.",
       "dias": [
-        { "id": "sex", "rotulo": "Sex", "tema": "Saída de São Paulo e wine bar", "pernoite": "canto-vinhedo", "paradas": [
-          { "hora": "15:00", "lugar": "sp", "nota": "Bandeirantes e SP-340. Saia antes das 16h para fugir do pico." },
-          { "hora": "18:30", "lugar": "canto-vinhedo", "carro": "3h30 · ~200 km", "nota": "Check-in." },
-          { "hora": "20:00", "lugar": "almeida-barreto", "carro": "10 min" } ] },
-        { "id": "sab", "rotulo": "Sáb", "tema": "Guaspari e pôr do sol no Pico do Gavião", "pernoite": "canto-vinhedo", "paradas": [
-          { "hora": "10:00", "lugar": "guaspari", "carro": "10 min", "nota": "Menu Guaspari com almoço de 5 tempos.", "planoB": "Degustação Vista (R$ 348) e almoço no Merum." },
-          { "hora": "14:30", "lugar": "museu-cafe", "carro": "10 min" },
-          { "hora": "16:00", "lugar": "pico-gaviao", "carro": "45 min · fim em terra", "nota": "Fecha às 18h." },
-          { "hora": "20:00", "lugar": "merum", "carro": "45 min" } ] },
-        { "id": "dom", "rotulo": "Dom", "tema": "Vinícolas de Andradas e volta", "paradas": [
-          { "hora": "10:30", "lugar": "casa-geraldo", "carro": "30 min" },
-          { "hora": "14:30", "lugar": "stella-valentino", "carro": "10 min" },
-          { "hora": "16:00", "lugar": "sp", "carro": "3h15 · ~230 km", "nota": "Volta. Chegada perto das 19h15." } ] } ] },
-    { "id": "leste", "titulo": "Leste", "subtitulo": "Fim de semana · Natureza, azeite e vinho de altitude", "base": "Gonçalves", "noites": 2, "carro": "~8h", "custo": "R$ 3.000–4.100", "foto": "Gonçalves Minas Gerais montanha",
+        {
+          "id": "sex",
+          "rotulo": "Sex",
+          "tema": "Saída de São Paulo e wine bar",
+          "pernoite": "canto-vinhedo",
+          "paradas": [
+            {
+              "hora": "15:00",
+              "lugar": "sp",
+              "nota": "Bandeirantes e SP-340. Saia antes das 16h para fugir do pico."
+            },
+            {
+              "hora": "18:30",
+              "lugar": "canto-vinhedo",
+              "carro": "3h30 · ~200 km",
+              "nota": "Check-in."
+            },
+            {
+              "hora": "20:00",
+              "lugar": "almeida-barreto",
+              "carro": "10 min"
+            }
+          ]
+        },
+        {
+          "id": "sab",
+          "rotulo": "Sáb",
+          "tema": "Guaspari e pôr do sol no Pico do Gavião",
+          "pernoite": "canto-vinhedo",
+          "paradas": [
+            {
+              "hora": "10:00",
+              "lugar": "guaspari",
+              "carro": "10 min",
+              "nota": "Menu Guaspari com almoço de 5 tempos.",
+              "planoB": "Degustação Vista (R$ 348) e almoço no Merum."
+            },
+            {
+              "hora": "14:30",
+              "lugar": "museu-cafe",
+              "carro": "10 min"
+            },
+            {
+              "hora": "16:00",
+              "lugar": "pico-gaviao",
+              "carro": "45 min · fim em terra",
+              "nota": "Fecha às 18h."
+            },
+            {
+              "hora": "20:00",
+              "lugar": "merum",
+              "carro": "45 min"
+            }
+          ]
+        },
+        {
+          "id": "dom",
+          "rotulo": "Dom",
+          "tema": "Vinícolas de Andradas e volta",
+          "paradas": [
+            {
+              "hora": "10:30",
+              "lugar": "casa-geraldo",
+              "carro": "30 min"
+            },
+            {
+              "hora": "14:30",
+              "lugar": "stella-valentino",
+              "carro": "10 min"
+            },
+            {
+              "hora": "16:00",
+              "lugar": "sp",
+              "carro": "3h15 · ~230 km",
+              "nota": "Volta. Chegada perto das 19h15."
+            }
+          ]
+        }
+      ],
+      "imagem": {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Theatro_Avenida_em_Esp%C3%ADrito_Santo_do_Pinhal_%2849545772442%29.jpg/1920px-Theatro_Avenida_em_Esp%C3%ADrito_Santo_do_Pinhal_%2849545772442%29.jpg",
+        "autor": "Enio Prado from Campinas - SP",
+        "licenca": "CC BY-SA 2.0",
+        "pagina": "https://commons.wikimedia.org/wiki/File:Theatro_Avenida_em_Esp%C3%ADrito_Santo_do_Pinhal_(49545772442).jpg",
+        "legenda": "Theatro Avenida, Espírito Santo do Pinhal",
+        "aprovada": "2026-12-06"
+      }
+    },
+    {
+      "id": "leste",
+      "titulo": "Leste",
+      "subtitulo": "Fim de semana · Natureza, azeite e vinho de altitude",
+      "base": "Gonçalves",
+      "noites": 2,
+      "carro": "~8h",
+      "custo": "R$ 3.000–4.100",
+      "foto": "Gonçalves Minas Gerais montanha",
       "intro": "Uma vila de montanha pouco conhecida, cachoeiras fáceis, estradas de terra leves e o azeite das alturas.",
       "dias": [
-        { "id": "sex", "rotulo": "Sex", "tema": "Saída de São Paulo e chegada a Gonçalves", "pernoite": "ver-o-vento", "paradas": [
-          { "hora": "15:00", "lugar": "sp", "nota": "Fernão Dias até Camanducaia e Sapucaí-Mirim, tudo no asfalto." },
-          { "hora": "18:45", "lugar": "ver-o-vento", "carro": "3h45 · ~200 km", "nota": "Check-in." },
-          { "hora": "20:00", "lugar": "janelas-tramela", "carro": "5 min" } ] },
-        { "id": "sab", "rotulo": "Sáb", "tema": "Cachoeiras e Vinícola Artesã", "pernoite": "ver-o-vento", "paradas": [
-          { "hora": "09:00", "lugar": "sete-quedas", "carro": "10 min", "planoB": "Trilha da Pedra do Forno: 1.970 m, ~3 km ida e volta, moderada, com uma pequena via ferrata." },
-          { "hora": "12:30", "lugar": "sabor-sem-freio", "carro": "5 min" },
-          { "hora": "14:30", "lugar": "pioneira", "carro": "10 min" },
-          { "hora": "15:30", "lugar": "artesa", "carro": "20 min · terra", "nota": "Fique para o pôr do sol no wine bar e jante no Sauá." } ] },
-        { "id": "dom", "rotulo": "Dom", "tema": "São Bento do Sapucaí e volta", "paradas": [
-          { "hora": "10:00", "lugar": "oliq", "carro": "1h · terra leve" },
-          { "hora": "12:30", "lugar": "villa-santa-maria", "carro": "20 min" },
-          { "hora": "15:15", "lugar": "queijos-bau", "carro": "15 min" },
-          { "hora": "16:00", "lugar": "sp", "carro": "2h45 · ~190 km", "nota": "Volta. Chegada perto das 18h45." } ] } ] },
-    { "id": "seis", "titulo": "6 dias", "subtitulo": "Viagem completa · Oeste + Leste", "base": "Pinhal, Gonçalves e Alagoa", "noites": 5, "carro": "~19h", "custo": "R$ 7.500–10.700", "foto": "Serra da Mantiqueira",
+        {
+          "id": "sex",
+          "rotulo": "Sex",
+          "tema": "Saída de São Paulo e chegada a Gonçalves",
+          "pernoite": "ver-o-vento",
+          "paradas": [
+            {
+              "hora": "15:00",
+              "lugar": "sp",
+              "nota": "Fernão Dias até Camanducaia e Sapucaí-Mirim, tudo no asfalto."
+            },
+            {
+              "hora": "18:45",
+              "lugar": "ver-o-vento",
+              "carro": "3h45 · ~200 km",
+              "nota": "Check-in."
+            },
+            {
+              "hora": "20:00",
+              "lugar": "janelas-tramela",
+              "carro": "5 min"
+            }
+          ]
+        },
+        {
+          "id": "sab",
+          "rotulo": "Sáb",
+          "tema": "Cachoeiras e Vinícola Artesã",
+          "pernoite": "ver-o-vento",
+          "paradas": [
+            {
+              "hora": "09:00",
+              "lugar": "sete-quedas",
+              "carro": "10 min",
+              "planoB": "Trilha da Pedra do Forno: 1.970 m, ~3 km ida e volta, moderada, com uma pequena via ferrata."
+            },
+            {
+              "hora": "12:30",
+              "lugar": "sabor-sem-freio",
+              "carro": "5 min"
+            },
+            {
+              "hora": "14:30",
+              "lugar": "pioneira",
+              "carro": "10 min"
+            },
+            {
+              "hora": "15:30",
+              "lugar": "artesa",
+              "carro": "20 min · terra",
+              "nota": "Fique para o pôr do sol no wine bar e jante no Sauá."
+            }
+          ]
+        },
+        {
+          "id": "dom",
+          "rotulo": "Dom",
+          "tema": "São Bento do Sapucaí e volta",
+          "paradas": [
+            {
+              "hora": "10:00",
+              "lugar": "oliq",
+              "carro": "1h · terra leve"
+            },
+            {
+              "hora": "12:30",
+              "lugar": "villa-santa-maria",
+              "carro": "20 min"
+            },
+            {
+              "hora": "15:15",
+              "lugar": "queijos-bau",
+              "carro": "15 min"
+            },
+            {
+              "hora": "16:00",
+              "lugar": "sp",
+              "carro": "2h45 · ~190 km",
+              "nota": "Volta. Chegada perto das 18h45."
+            }
+          ]
+        }
+      ],
+      "imagem": {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/Webysther_20170619072151_-_Pedra_do_ba%C3%BA_e_a_direita_Vale_do_Paiol_Grande.jpg/1920px-Webysther_20170619072151_-_Pedra_do_ba%C3%BA_e_a_direita_Vale_do_Paiol_Grande.jpg",
+        "autor": "Webysther Nunes",
+        "licenca": "CC BY-SA 4.0",
+        "pagina": "https://commons.wikimedia.org/wiki/File:Webysther_20170619072151_-_Pedra_do_ba%C3%BA_e_a_direita_Vale_do_Paiol_Grande.jpg",
+        "legenda": "Pedra do Baú e Vale do Paiol Grande",
+        "aprovada": "2026-12-06"
+      }
+    },
+    {
+      "id": "seis",
+      "titulo": "6 dias",
+      "subtitulo": "Viagem completa · Oeste + Leste",
+      "base": "Pinhal, Gonçalves e Alagoa",
+      "noites": 5,
+      "carro": "~19h",
+      "custo": "R$ 7.500–10.700",
+      "foto": "Serra da Mantiqueira",
       "intro": "Os dois fins de semana emendados, com Maria da Fé e os queijos premiados de Alagoa no fim.",
       "dias": [
-        { "id": "d1", "rotulo": "Dia 1", "tema": "Guaspari e wine bars em Pinhal", "pernoite": "canto-vinhedo", "paradas": [
-          { "hora": "07:00", "lugar": "sp" },
-          { "hora": "10:00", "lugar": "guaspari", "carro": "2h45 · ~200 km" },
-          { "hora": "14:30", "lugar": "museu-cafe", "carro": "10 min" },
-          { "hora": "17:00", "lugar": "canto-vinhedo", "carro": "10 min" },
-          { "hora": "20:00", "lugar": "almeida-barreto", "carro": "10 min" } ] },
-        { "id": "d2", "rotulo": "Dia 2", "tema": "Pico do Gavião e vinícolas de Andradas", "pernoite": "canto-vinhedo", "paradas": [
-          { "hora": "09:00", "lugar": "pico-gaviao", "carro": "45 min · fim em terra" },
-          { "hora": "11:30", "lugar": "casa-geraldo", "carro": "30 min" },
-          { "hora": "15:00", "lugar": "stella-valentino", "carro": "10 min" },
-          { "hora": "20:00", "lugar": "merum", "carro": "30 min" } ] },
-        { "id": "d3", "rotulo": "Dia 3", "tema": "Travessia até Gonçalves", "pernoite": "ver-o-vento", "paradas": [
-          { "hora": "12:15", "lugar": "sabor-sem-freio", "carro": "3h15 · ~180 km", "nota": "Saída 9h, via Ouro Fino, Pouso Alegre e Paraisópolis." },
-          { "hora": "14:30", "lugar": "sete-quedas", "carro": "5 min" },
-          { "hora": "17:00", "lugar": "artesa", "carro": "20 min · terra" },
-          { "hora": "20:00", "lugar": "ver-o-vento", "carro": "20 min" } ] },
-        { "id": "d4", "rotulo": "Dia 4", "tema": "Bate-volta a São Bento do Sapucaí", "pernoite": "ver-o-vento", "paradas": [
-          { "hora": "10:00", "lugar": "oliq", "carro": "1h · terra leve" },
-          { "hora": "12:30", "lugar": "villa-santa-maria", "carro": "20 min" },
-          { "hora": "15:15", "lugar": "queijos-bau", "carro": "15 min" },
-          { "hora": "20:00", "lugar": "janelas-tramela", "carro": "1h" } ] },
-        { "id": "d5", "rotulo": "Dia 5", "tema": "Capital do azeite e subida a Alagoa", "pernoite": "recanto-leao", "paradas": [
-          { "hora": "10:45", "lugar": "maria-da-fe", "carro": "1h45 · ~90 km", "nota": "Via Brazópolis, Piranguçu e Itajubá." },
-          { "hora": "11:45", "lugar": "lorenzo", "carro": "15 min" },
-          { "hora": "17:00", "lugar": "recanto-leao", "carro": "2h15 · ~120 km", "nota": "Via Cristina, Pouso Alto e Itamonte." } ] },
-        { "id": "d6", "rotulo": "Dia 6", "tema": "Os queijos premiados de Alagoa", "paradas": [
-          { "hora": "08:30", "lugar": "dalagoa", "carro": "15 min" },
-          { "hora": "10:00", "lugar": "jaime-gino", "carro": "15 min" },
-          { "hora": "11:00", "lugar": "caure", "carro": "15 min" },
-          { "hora": "12:30", "lugar": "dona-ines", "carro": "15 min" },
-          { "hora": "14:00", "lugar": "itaoca", "carro": "15 min", "nota": "Opcional." },
-          { "hora": "14:45", "lugar": "sp", "carro": "4h30 · ~330 km", "nota": "Volta via Itamonte, BR-354 e Dutra." } ] } ] }
+        {
+          "id": "d1",
+          "rotulo": "Dia 1",
+          "tema": "Guaspari e wine bars em Pinhal",
+          "pernoite": "canto-vinhedo",
+          "paradas": [
+            {
+              "hora": "07:00",
+              "lugar": "sp"
+            },
+            {
+              "hora": "10:00",
+              "lugar": "guaspari",
+              "carro": "2h45 · ~200 km"
+            },
+            {
+              "hora": "14:30",
+              "lugar": "museu-cafe",
+              "carro": "10 min"
+            },
+            {
+              "hora": "17:00",
+              "lugar": "canto-vinhedo",
+              "carro": "10 min"
+            },
+            {
+              "hora": "20:00",
+              "lugar": "almeida-barreto",
+              "carro": "10 min"
+            }
+          ]
+        },
+        {
+          "id": "d2",
+          "rotulo": "Dia 2",
+          "tema": "Pico do Gavião e vinícolas de Andradas",
+          "pernoite": "canto-vinhedo",
+          "paradas": [
+            {
+              "hora": "09:00",
+              "lugar": "pico-gaviao",
+              "carro": "45 min · fim em terra"
+            },
+            {
+              "hora": "11:30",
+              "lugar": "casa-geraldo",
+              "carro": "30 min"
+            },
+            {
+              "hora": "15:00",
+              "lugar": "stella-valentino",
+              "carro": "10 min"
+            },
+            {
+              "hora": "20:00",
+              "lugar": "merum",
+              "carro": "30 min"
+            }
+          ]
+        },
+        {
+          "id": "d3",
+          "rotulo": "Dia 3",
+          "tema": "Travessia até Gonçalves",
+          "pernoite": "ver-o-vento",
+          "paradas": [
+            {
+              "hora": "12:15",
+              "lugar": "sabor-sem-freio",
+              "carro": "3h15 · ~180 km",
+              "nota": "Saída 9h, via Ouro Fino, Pouso Alegre e Paraisópolis."
+            },
+            {
+              "hora": "14:30",
+              "lugar": "sete-quedas",
+              "carro": "5 min"
+            },
+            {
+              "hora": "17:00",
+              "lugar": "artesa",
+              "carro": "20 min · terra"
+            },
+            {
+              "hora": "20:00",
+              "lugar": "ver-o-vento",
+              "carro": "20 min"
+            }
+          ]
+        },
+        {
+          "id": "d4",
+          "rotulo": "Dia 4",
+          "tema": "Bate-volta a São Bento do Sapucaí",
+          "pernoite": "ver-o-vento",
+          "paradas": [
+            {
+              "hora": "10:00",
+              "lugar": "oliq",
+              "carro": "1h · terra leve"
+            },
+            {
+              "hora": "12:30",
+              "lugar": "villa-santa-maria",
+              "carro": "20 min"
+            },
+            {
+              "hora": "15:15",
+              "lugar": "queijos-bau",
+              "carro": "15 min"
+            },
+            {
+              "hora": "20:00",
+              "lugar": "janelas-tramela",
+              "carro": "1h"
+            }
+          ]
+        },
+        {
+          "id": "d5",
+          "rotulo": "Dia 5",
+          "tema": "Capital do azeite e subida a Alagoa",
+          "pernoite": "recanto-leao",
+          "paradas": [
+            {
+              "hora": "10:45",
+              "lugar": "maria-da-fe",
+              "carro": "1h45 · ~90 km",
+              "nota": "Via Brazópolis, Piranguçu e Itajubá."
+            },
+            {
+              "hora": "11:45",
+              "lugar": "lorenzo",
+              "carro": "15 min"
+            },
+            {
+              "hora": "17:00",
+              "lugar": "recanto-leao",
+              "carro": "2h15 · ~120 km",
+              "nota": "Via Cristina, Pouso Alto e Itamonte."
+            }
+          ]
+        },
+        {
+          "id": "d6",
+          "rotulo": "Dia 6",
+          "tema": "Os queijos premiados de Alagoa",
+          "paradas": [
+            {
+              "hora": "08:30",
+              "lugar": "dalagoa",
+              "carro": "15 min"
+            },
+            {
+              "hora": "10:00",
+              "lugar": "jaime-gino",
+              "carro": "15 min"
+            },
+            {
+              "hora": "11:00",
+              "lugar": "caure",
+              "carro": "15 min"
+            },
+            {
+              "hora": "12:30",
+              "lugar": "dona-ines",
+              "carro": "15 min"
+            },
+            {
+              "hora": "14:00",
+              "lugar": "itaoca",
+              "carro": "15 min",
+              "nota": "Opcional."
+            },
+            {
+              "hora": "14:45",
+              "lugar": "sp",
+              "carro": "4h30 · ~330 km",
+              "nota": "Volta via Itamonte, BR-354 e Dutra."
+            }
+          ]
+        }
+      ],
+      "imagem": {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Serra_da_Mantiqueira_-_2.jpg/1920px-Serra_da_Mantiqueira_-_2.jpg",
+        "autor": "Mauro Cateb",
+        "licenca": "CC BY-SA 4.0",
+        "pagina": "https://commons.wikimedia.org/wiki/File:Serra_da_Mantiqueira_-_2.jpg",
+        "legenda": "Serra da Mantiqueira",
+        "aprovada": "2026-12-06"
+      }
+    }
   ]
 }

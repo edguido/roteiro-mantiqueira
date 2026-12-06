@@ -1,5 +1,5 @@
 // Versão do app: mude a cada publicação para forçar a atualização
-const VERSION = "mq-v4";
+const VERSION = "mq-v5";
 const SHELL = ["./", "index.html", "styles.css", "app.js", "data/roteiros.json", "manifest.webmanifest"];
 const STATIC = ["vendor/leaflet/leaflet.js", "vendor/leaflet/leaflet.css", "icons/icon.svg", "icons/apple-touch-icon.png",
   "fonts/cormorant-garamond-latin-500-normal.woff2", "fonts/cormorant-garamond-latin-600-normal.woff2",
@@ -18,7 +18,7 @@ self.addEventListener("fetch", (e) => {
   if (req.method !== "GET") return;
   const url = new URL(req.url);
   // Fotos e tiles do mapa: cache primeiro (ficam offline depois de vistos)
-  if (url.hostname.endsWith("upload.wikimedia.org") || url.hostname.endsWith("tile.openstreetmap.org")) {
+  if (url.hostname.endsWith("upload.wikimedia.org") || url.hostname.endsWith("thumb.wikimedia.org") || url.hostname.endsWith("tile.openstreetmap.org")) {
     const bucket = url.hostname.includes("openstreetmap") ? "mq-tiles" : "mq-img";
     e.respondWith(caches.open(bucket).then(async (c) => {
       const hit = await c.match(req);
