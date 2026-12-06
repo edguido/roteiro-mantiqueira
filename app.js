@@ -1,3 +1,4 @@
+const APP_VERSAO = "3 · 6 dez 2026";
 const TIPOS = {
   vinicola: { rotulo: "Vinícola", cor: "var(--bordo)", hex: "#6E2639" },
   wine_bar: { rotulo: "Wine bar", cor: "var(--terracota)", hex: "#B5603A" },
@@ -45,6 +46,7 @@ const isDone = (id) => !!state.feitos[id];
 const FOTO_V = "fotos2";
 const fotoCache = store.get(FOTO_V, {});
 const fotoPending = {};
+const fotoStatus = { ok: 0, vazio: 0, erro: 0, ultimoErro: "" };
 const TIPO_BUSCA = { vinicola: "vineyard Brazil", wine_bar: "wine glasses", restaurante: "comida mineira", queijaria: "queijo minas artesanal",
   azeite: "olive grove", cachoeira: "cachoeira Minas Gerais", mirante: "Serra da Mantiqueira", atracao: "fazenda de café", hospedagem: "Serra da Mantiqueira chalé", origem: "Serra da Mantiqueira" };
 function cidadeBusca(c = "") { const [nome, uf] = c.split(",").map((s) => s.trim()); return nome ? `${nome} ${uf === "MG" ? "Minas Gerais" : uf === "SP" ? "São Paulo" : ""}`.trim() : ""; }
@@ -58,8 +60,8 @@ async function buscaCommons(q) {
     const pages = Object.values(j?.query?.pages || {}).sort((a, b) => (a.index || 0) - (b.index || 0));
     return pages.map((p) => p.imageinfo?.[0]).filter((i) => i && /image\/(jpeg|png|webp)/.test(i.mime || "") && i.width >= 800 && i.width >= i.height * 0.9)
       .map((i) => ({ src: i.thumburl || i.url, autor: strip(i.extmetadata?.Artist?.value) || "Autor desconhecido", licenca: strip(i.extmetadata?.LicenseShortName?.value), pagina: i.descriptionurl }));
-  }).then((lista) => { fotoCache[q] = lista; store.set(FOTO_V, fotoCache); return lista; })
-    .catch(() => null) // erro de rede: não guarda, tenta de novo depois
+  }).then((lista) => { fotoCache[q] = lista; store.set(FOTO_V, fotoCache); lista.length ? fotoStatus.ok++ : fotoStatus.vazio++; return lista; })
+    .catch((err) => { fotoStatus.erro++; fotoStatus.ultimoErro = String(err && err.message || err); return null; }) // erro de rede: não guarda, tenta de novo depois
     .finally(() => { delete fotoPending[q]; });
   return fotoPending[q];
 }
@@ -325,6 +327,11 @@ function viewMais() {
     <div class="pending">${Object.entries(pendentes).map(([k, v]) => `<h4>${esc(k)}</h4><ul>${[...v].map((n) => `<li>${esc(n)}</li>`).join("")}</ul>`).join("") || "<p>Tudo feito. Hora de planejar a próxima.</p>"}</div>
     <h3 class="section-title" style="font-size:32px">Em breve</h3>
     <p class="lede">Previsão do tempo, controle de gastos, reservas e contatos, e o diário de vinhos e queijos entram na versão completa.</p>
+    <h3 class="section-title" style="font-size:32px">Versão do app</h3>
+    <div class="list">
+      <div style="padding:16px 18px;font-size:15px">Versão ${APP_VERSAO}<small style="color:var(--muted);display:block">Buscas de fotos nesta sessão: ${fotoStatus.ok} com foto, ${fotoStatus.vazio} sem resultado, ${fotoStatus.erro} com erro${fotoStatus.ultimoErro ? " (" + esc(fotoStatus.ultimoErro) + ")" : ""}</small></div>
+      <button id="atualizar">Forçar atualização<small>Apaga o cache do app e baixa a versão mais nova. Suas marcações de feito continuam salvas.</small></button>
+    </div>
     <h3 class="section-title" style="font-size:32px">Créditos</h3>
     <p class="lede">Fotos do Wikimedia Commons, com autor e licença em cada imagem; quando não há foto do próprio lugar, a imagem é ilustrativa da região. Mapa © OpenStreetMap. Conteúdo: matérias da CNN Viagem &amp; Gastronomia, Elle, Catraca Livre, Melhores Destinos e Booking. Preços e notas de novembro de 2026.</p>
   </div>`;
@@ -332,6 +339,15 @@ function viewMais() {
   $("#imp").onchange = async (e) => {
     const f = e.target.files[0]; if (!f) return;
     try { const j = JSON.parse(await f.text()); state.feitos = j.feitos || {}; store.set("feitos", state.feitos); toast("Backup restaurado"); viewMais(); } catch { toast("Arquivo inválido"); }
+  };
+  $("#atualizar").onclick = async () => {
+    try {
+      const regs = await navigator.serviceWorker?.getRegistrations?.() || [];
+      await Promise.all(regs.map((r) => r.unregister()));
+      const ks = await caches.keys(); await Promise.all(ks.map((k) => caches.delete(k)));
+      localStorage.removeItem("mq:fotos"); localStorage.removeItem("mq:" + FOTO_V);
+    } catch {}
+    location.replace(location.pathname + "?v=" + Date.now() + "#/mais");
   };
   $("#reset").onclick = () => { if (confirm("Limpar todas as marcações de feito?")) { state.feitos = {}; store.set("feitos", {}); viewMais(); } };
 }
