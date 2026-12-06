@@ -41,47 +41,63 @@ const tipo = (t) => TIPOS[t] || TIPOS.atracao;
 const isDone = (id) => !!state.feitos[id];
 
 /* ---------- Fotos (Wikimedia Commons, licenças livres) ---------- */
-const fotoCache = store.get("fotos", {});
+// Cada foto tenta, em ordem: termo do lugar, cidade, região e tipo. A busca roda no aparelho.
+const FOTO_V = "fotos2";
+const fotoCache = store.get(FOTO_V, {});
 const fotoPending = {};
-async function buscarFoto(q) {
-  if (!q) return null;
+const TIPO_BUSCA = { vinicola: "vineyard Brazil", wine_bar: "wine glasses", restaurante: "comida mineira", queijaria: "queijo minas artesanal",
+  azeite: "olive grove", cachoeira: "cachoeira Minas Gerais", mirante: "Serra da Mantiqueira", atracao: "fazenda de café", hospedagem: "Serra da Mantiqueira chalé", origem: "Serra da Mantiqueira" };
+function cidadeBusca(c = "") { const [nome, uf] = c.split(",").map((s) => s.trim()); return nome ? `${nome} ${uf === "MG" ? "Minas Gerais" : uf === "SP" ? "São Paulo" : ""}`.trim() : ""; }
+async function buscaCommons(q) {
   if (fotoCache[q] !== undefined) return fotoCache[q];
   if (fotoPending[q]) return fotoPending[q];
-  const url = "https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrnamespace=6&gsrlimit=8" +
-    "&gsrsearch=" + encodeURIComponent(q + " filetype:bitmap") + "&prop=imageinfo&iiprop=url|extmetadata|size&iiurlwidth=1400";
-  fotoPending[q] = fetch(url).then((r) => r.json()).then((j) => {
-    const pages = Object.values(j?.query?.pages || {}).sort((a, b) => a.index - b.index);
-    const ok = pages.map((p) => p.imageinfo?.[0]).find((i) => i && /\.jpe?g$/i.test(i.url) && i.width >= 900 && i.width >= i.height);
-    if (!ok) return null;
-    const m = ok.extmetadata || {};
-    const strip = (h) => (h || "").replace(/<[^>]+>/g, "").trim();
-    const foto = { src: ok.thumburl || ok.url, autor: strip(m.Artist?.value) || "Autor desconhecido", licenca: strip(m.LicenseShortName?.value) || "", pagina: ok.descriptionurl };
-    return foto;
-  }).catch(() => undefined).then((f) => {
-    if (f !== undefined) { fotoCache[q] = f; store.set("fotos", fotoCache); }
-    delete fotoPending[q];
-    return f || null;
-  });
+  const url = "https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrnamespace=6&gsrlimit=12" +
+    "&gsrsearch=" + encodeURIComponent(q) + "&prop=imageinfo&iiprop=url|extmetadata|size|mime&iiurlwidth=1400";
+  const strip = (h) => (h || "").replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
+  fotoPending[q] = fetch(url).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).then((j) => {
+    const pages = Object.values(j?.query?.pages || {}).sort((a, b) => (a.index || 0) - (b.index || 0));
+    return pages.map((p) => p.imageinfo?.[0]).filter((i) => i && /image\/(jpeg|png|webp)/.test(i.mime || "") && i.width >= 800 && i.width >= i.height * 0.9)
+      .map((i) => ({ src: i.thumburl || i.url, autor: strip(i.extmetadata?.Artist?.value) || "Autor desconhecido", licenca: strip(i.extmetadata?.LicenseShortName?.value), pagina: i.descriptionurl }));
+  }).then((lista) => { fotoCache[q] = lista; store.set(FOTO_V, fotoCache); return lista; })
+    .catch(() => null) // erro de rede: não guarda, tenta de novo depois
+    .finally(() => { delete fotoPending[q]; });
   return fotoPending[q];
 }
-function fotoHTML(q, t, extra = "") {
-  const cor = tipo(t).hex;
-  return `<div class="photo" style="--ph:${cor}33" data-foto="${esc(q || "")}" data-cor="${cor}" ${extra}></div>`;
+function hashStr(s) { let h = 0; for (const c of s) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h; }
+async function buscarFoto(termos, seed) {
+  for (const [i, q] of termos.entries()) {
+    if (!q) continue;
+    const lista = await buscaCommons(q);
+    if (lista && lista.length) {
+      // termo exato: primeira foto; termos genéricos: varia pela semente para não repetir a mesma imagem
+      const f = i === 0 ? lista[0] : lista[hashStr(seed) % lista.length];
+      return { ...f, ilustrativa: i > 0 };
+    }
+  }
+  return null;
 }
+function fotoHTML(q, t, cidade = "", seed = "") {
+  const cor = tipo(t).hex;
+  const termos = [q, cidadeBusca(cidade), "Serra da Mantiqueira", TIPO_BUSCA[t]].filter(Boolean);
+  return `<div class="photo" style="--ph:${cor}33" data-termos="${esc(JSON.stringify([...new Set(termos)]))}" data-seed="${esc(seed || q || "")}" data-foto="${esc(q || "")}" data-cor="${cor}"></div>`;
+}
+const fotoLugar = (p) => fotoHTML(p.foto, p.tipo, p.cidade, p.id);
 function hidratarFotos(root = document) {
-  root.querySelectorAll(".photo[data-foto]:not([data-ok])").forEach(async (el) => {
+  root.querySelectorAll(".photo[data-termos]:not([data-ok])").forEach(async (el) => {
     el.dataset.ok = "1";
-    const f = await buscarFoto(el.dataset.foto);
+    let termos = []; try { termos = JSON.parse(el.dataset.termos); } catch {}
+    const f = await buscarFoto(termos, el.dataset.seed);
     if (!f) { el.classList.add("fallback"); el.style.setProperty("--ph", el.dataset.cor); return; }
     const img = new Image();
-    img.alt = ""; img.loading = "lazy"; img.decoding = "async"; img.src = f.src;
+    img.alt = ""; img.decoding = "async"; img.referrerPolicy = "no-referrer"; img.src = f.src;
     img.onload = () => img.classList.add("loaded");
     img.onerror = () => { el.classList.add("fallback"); el.style.setProperty("--ph", el.dataset.cor); img.remove(); };
     el.appendChild(img);
+    const txt = `Foto: ${f.autor}${f.licenca ? " · " + f.licenca : ""} · Wikimedia Commons${f.ilustrativa ? " · ilustrativa" : ""}`;
     const cred = el.parentElement?.querySelector(":scope > .photo-credit");
-    if (cred) cred.textContent = `Foto: ${f.autor}${f.licenca ? " · " + f.licenca : ""} · Wikimedia Commons`;
-    const credLine = document.querySelector(`[data-credito="${CSS.escape(el.dataset.foto)}"]`);
-    if (credLine) credLine.innerHTML = `Foto: <a href="${esc(f.pagina)}" target="_blank" rel="noopener">${esc(f.autor)}</a>${f.licenca ? " · " + esc(f.licenca) : ""} · Wikimedia Commons. Imagem ilustrativa quando não for do próprio lugar.`;
+    if (cred) cred.textContent = txt;
+    const credLine = el.closest(".panel")?.querySelector("[data-credito]");
+    if (credLine) credLine.innerHTML = `Foto: <a href="${esc(f.pagina)}" target="_blank" rel="noopener">${esc(f.autor)}</a>${f.licenca ? " · " + esc(f.licenca) : ""} · Wikimedia Commons.${f.ilustrativa ? " Imagem ilustrativa da região." : ""}`;
   });
 }
 
@@ -127,7 +143,7 @@ function viewRoteiro() {
   const pern = dia.pernoite ? lugar(dia.pernoite) : null;
   const html = `
   <section class="hero">
-    ${fotoHTML(r.foto, "mirante")}
+    ${fotoHTML(r.foto, "mirante", "", r.id)}
     <span class="photo-credit"></span>
     <div class="hero-content">
       <div class="eyebrow">${esc(r.subtitulo)}</div>
@@ -156,7 +172,7 @@ function viewRoteiro() {
           </div>
         </div>
         <ol class="timeline">${dia.paradas.map(stopHTML).join("")}</ol>
-        ${pern ? `<button class="stay" data-lugar="${pern.id}">${fotoHTML(pern.foto, pern.tipo)}<div><small>Pernoite</small><strong>${esc(pern.nome)}</strong><div>${pern.nota ? `<span class="score">${String(pern.nota).replace(".", ",")}</span> <small style="display:inline;text-transform:none;letter-spacing:0">${pern.avaliacoes} avaliações no Booking</small>` : ""}</div></div></button>` : ""}
+        ${pern ? `<button class="stay" data-lugar="${pern.id}">${fotoLugar(pern)}<div><small>Pernoite</small><strong>${esc(pern.nome)}</strong><div>${pern.nota ? `<span class="score">${String(pern.nota).replace(".", ",")}</span> <small style="display:inline;text-transform:none;letter-spacing:0">${pern.avaliacoes} avaliações no Booking</small>` : ""}</div></div></button>` : ""}
       </div>
       <aside class="side-map"><div id="map-mini"></div></aside>
     </div>
@@ -187,7 +203,7 @@ function stopHTML(s, i) {
   return `${leg}<li class="stop">
     <div class="stop-time">${s.hora}</div>
     <div class="card ${isDone(p.id) ? "done" : ""}" role="button" tabindex="0" data-lugar="${p.id}">
-      ${fotoHTML(p.foto, p.tipo)}
+      ${fotoLugar(p)}
       <div class="card-body">
         <span class="tag" style="--c:${t.cor}">${t.rotulo}</span>
         <h3>${esc(p.nome)}</h3>
@@ -207,8 +223,8 @@ function desenharMapa(elId, dias) {
   const map = L.map(elId, { zoomControl: false, attributionControl: true });
   mapas[elId] = map;
   L.control.zoom({ position: "bottomright" }).addTo(map);
-  L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", {
-    maxZoom: 18, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; CARTO',
+  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    maxZoom: 18, className: "tiles-terra", attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
   }).addTo(map);
   const bounds = [];
   const vistos = new Map();
@@ -283,7 +299,7 @@ function viewLugares() {
       <button data-t="todos" aria-pressed="${filtro === "todos"}">Todos</button>
       ${tiposUsados.map((t) => `<button data-t="${t}" aria-pressed="${filtro === t}">${tipo(t).rotulo}</button>`).join("")}
     </div>
-    <div class="grid">${lista.map((p) => `<button class="tile" data-lugar="${p.id}">${fotoHTML(p.foto, p.tipo)}<div class="t"><span class="tag" style="--c:${tipo(p.tipo).cor}">${tipo(p.tipo).rotulo}${isDone(p.id) ? " · feito" : ""}</span><h3>${esc(p.nome)}</h3><small>${esc(p.cidade)}</small></div></button>`).join("")}</div>
+    <div class="grid">${lista.map((p) => `<button class="tile" data-lugar="${p.id}">${fotoLugar(p)}<div class="t"><span class="tag" style="--c:${tipo(p.tipo).cor}">${tipo(p.tipo).rotulo}${isDone(p.id) ? " · feito" : ""}</span><h3>${esc(p.nome)}</h3><small>${esc(p.cidade)}</small></div></button>`).join("")}</div>
   </div>`;
   $("#busca").oninput = (e) => { store.set("busca", e.target.value); clearTimeout(viewLugares.t); viewLugares.t = setTimeout(() => { viewLugares(); const b = $("#busca"); b.focus(); b.setSelectionRange(b.value.length, b.value.length); }, 250); };
   $(".chips").onclick = (e) => { const b = e.target.closest("button[data-t]"); if (!b) return; store.set("filtroTipo", b.dataset.t); viewLugares(); };
@@ -310,7 +326,7 @@ function viewMais() {
     <h3 class="section-title" style="font-size:32px">Em breve</h3>
     <p class="lede">Previsão do tempo, controle de gastos, reservas e contatos, e o diário de vinhos e queijos entram na versão completa.</p>
     <h3 class="section-title" style="font-size:32px">Créditos</h3>
-    <p class="lede">Fotos do Wikimedia Commons, com autor e licença em cada imagem; quando não há foto do próprio lugar, a imagem é ilustrativa da região. Mapa © OpenStreetMap e CARTO. Conteúdo: matérias da CNN Viagem &amp; Gastronomia, Elle, Catraca Livre, Melhores Destinos e Booking. Preços e notas de novembro de 2026.</p>
+    <p class="lede">Fotos do Wikimedia Commons, com autor e licença em cada imagem; quando não há foto do próprio lugar, a imagem é ilustrativa da região. Mapa © OpenStreetMap. Conteúdo: matérias da CNN Viagem &amp; Gastronomia, Elle, Catraca Livre, Melhores Destinos e Booking. Preços e notas de novembro de 2026.</p>
   </div>`;
   $("#exp").onclick = () => baixar("mantiqueira-backup.json", JSON.stringify({ feitos: state.feitos, dia: state.dia, roteiro: state.roteiro }, null, 2), "application/json");
   $("#imp").onchange = async (e) => {
@@ -328,7 +344,7 @@ function abrirFicha(id) {
   const sheet = $("#sheet");
   sheet.innerHTML = `<div class="scrim" data-close></div>
     <div class="panel" role="document">
-      <div class="gallery">${fotoHTML(p.foto, p.tipo)}<button class="close" data-close aria-label="Fechar">${ICON.close}</button></div>
+      <div class="gallery">${fotoLugar(p)}<button class="close" data-close aria-label="Fechar">${ICON.close}</button></div>
       <div class="ficha">
         <span class="tag" style="--c:${t.cor}">${t.rotulo}</span>
         <h2>${esc(p.nome)}</h2>
@@ -404,6 +420,11 @@ async function init() {
   renderSelector();
   window.addEventListener("hashchange", () => route());
   route();
-  if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+  if ("serviceWorker" in navigator) {
+    const tinha = !!navigator.serviceWorker.controller;
+    navigator.serviceWorker.register("sw.js").then((reg) => reg.update()).catch(() => {});
+    // Quando uma versão nova do app assume, recarrega uma vez para mostrar a atualização
+    navigator.serviceWorker.addEventListener("controllerchange", () => { if (tinha && !sessionStorage.getItem("mq:reloaded")) { sessionStorage.setItem("mq:reloaded", "1"); location.reload(); } });
+  }
 }
 init();

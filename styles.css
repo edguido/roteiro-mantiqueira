@@ -190,3 +190,6 @@ img { display: block; max-width: 100%; }
 @media (max-width: 520px) { .selector { margin-left: 0; width: 100%; } .selector button { flex: 1; padding: 7px 8px; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
 .photo-credit:empty { display: none; }
+/* Tiles do OpenStreetMap em tom terroso e sóbrio */
+.tiles-terra { filter: sepia(.35) saturate(.7) contrast(.95) brightness(1.02); }
+@media (prefers-color-scheme: dark) { .tiles-terra { filter: invert(.9) hue-rotate(180deg) sepia(.35) saturate(.6) brightness(.9); } }

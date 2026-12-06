@@ -1,4 +1,4 @@
-const VERSION = "mq-v1";
+const VERSION = "mq-v2";
 const CORE = ["./", "index.html", "styles.css", "app.js", "data/roteiros.json", "manifest.webmanifest",
   "vendor/leaflet/leaflet.js", "vendor/leaflet/leaflet.css", "icons/icon.svg", "icons/apple-touch-icon.png",
   "fonts/cormorant-garamond-latin-500-normal.woff2", "fonts/cormorant-garamond-latin-600-normal.woff2",
@@ -10,8 +10,8 @@ self.addEventListener("fetch", (e) => {
   const url = new URL(e.request.url);
   if (e.request.method !== "GET") return;
   // Fotos e tiles: cache primeiro, rede depois (ficam disponíveis offline depois de vistos)
-  if (url.hostname.endsWith("upload.wikimedia.org") || url.hostname.endsWith("basemaps.cartocdn.com") || url.hostname === "commons.wikimedia.org") {
-    const bucket = url.hostname.includes("carto") ? "mq-tiles" : "mq-img";
+  if (url.hostname.endsWith("upload.wikimedia.org") || url.hostname.endsWith("tile.openstreetmap.org")) {
+    const bucket = url.hostname.includes("openstreetmap") ? "mq-tiles" : "mq-img";
     e.respondWith(caches.open(bucket).then(async (c) => {
       const hit = await c.match(e.request);
       if (hit) return hit;
