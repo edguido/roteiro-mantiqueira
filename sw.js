@@ -1,5 +1,5 @@
 // Versão do app: mude a cada publicação para forçar a atualização
-const VERSION = "mq-v3";
+const VERSION = "mq-v4";
 const SHELL = ["./", "index.html", "styles.css", "app.js", "data/roteiros.json", "manifest.webmanifest"];
 const STATIC = ["vendor/leaflet/leaflet.js", "vendor/leaflet/leaflet.css", "icons/icon.svg", "icons/apple-touch-icon.png",
   "fonts/cormorant-garamond-latin-500-normal.woff2", "fonts/cormorant-garamond-latin-600-normal.woff2",
@@ -10,7 +10,7 @@ self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(VERSION).then((c) => Promise.all([...SHELL, ...STATIC].map((u) => fetch(new Request(u, { cache: "reload" })).then((r) => r.ok && c.put(u, r)).catch(() => {})))).then(() => self.skipWaiting()));
 });
 self.addEventListener("activate", (e) => {
-  e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== VERSION && k !== "mq-img" && k !== "mq-tiles").map((k) => caches.delete(k)))).then(() => self.clients.claim()));
+  e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== VERSION && k !== "mq-tiles").map((k) => caches.delete(k)))).then(() => self.clients.claim()));
 });
 self.addEventListener("message", (e) => { if (e.data === "skipWaiting") self.skipWaiting(); });
 self.addEventListener("fetch", (e) => {

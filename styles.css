@@ -193,3 +193,17 @@ img { display: block; max-width: 100%; }
 /* Tiles do OpenStreetMap em tom terroso e sóbrio */
 .tiles-terra { filter: sepia(.35) saturate(.7) contrast(.95) brightness(1.02); }
 @media (prefers-color-scheme: dark) { .tiles-terra { filter: invert(.9) hue-rotate(180deg) sepia(.35) saturate(.6) brightness(.9); } }
+/* Capa ilustrada (lugares sem foto verificada) */
+.photo.capa { position: relative; display: grid; place-items: center; background:
+  radial-gradient(120% 90% at 15% 0%, color-mix(in srgb, var(--ph) 55%, #F6F1E9) 0%, var(--ph) 60%, color-mix(in srgb, var(--ph) 75%, #000) 100%); }
+.photo.capa::before { content: ""; position: absolute; inset: 0; opacity: .18; background:
+  linear-gradient(160deg, transparent 55%, rgba(255,255,255,.5) 55.5%, transparent 70%),
+  linear-gradient(200deg, transparent 62%, rgba(0,0,0,.35) 62.5%); }
+.photo.capa svg { position: relative; width: 34%; max-width: 72px; min-width: 28px; fill: none; stroke: rgba(255,248,239,.92); stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; }
+.hero .photo.capa svg { display: none; }
+.hero .photo.capa { background: radial-gradient(120% 120% at 70% 0%, #8A6A4A 0%, #5E4A38 35%, #2B211B 100%); }
+.hero .photo.capa::before { opacity: .5; background:
+  linear-gradient(170deg, transparent 52%, #6E5240 52.3%, #6E5240 60%, transparent 60.3%),
+  linear-gradient(195deg, transparent 58%, #4A3A2E 58.3%, #4A3A2E 70%, transparent 70.3%),
+  linear-gradient(165deg, transparent 66%, #3A2E25 66.3%); }
+.photo.cena svg { width: 100%; height: 100%; display: block; }

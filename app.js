@@ -1,4 +1,4 @@
-const APP_VERSAO = "3 · 6 dez 2026";
+const APP_VERSAO = "4 · 6 dez 2026";
 const TIPOS = {
   vinicola: { rotulo: "Vinícola", cor: "var(--bordo)", hex: "#6E2639" },
   wine_bar: { rotulo: "Wine bar", cor: "var(--terracota)", hex: "#B5603A" },
@@ -41,67 +41,39 @@ const diaAtual = (r) => r.dias.find((d) => d.id === state.dia[r.id]) || r.dias[0
 const tipo = (t) => TIPOS[t] || TIPOS.atracao;
 const isDone = (id) => !!state.feitos[id];
 
-/* ---------- Fotos (Wikimedia Commons, licenças livres) ---------- */
-// Cada foto tenta, em ordem: termo do lugar, cidade, região e tipo. A busca roda no aparelho.
-const FOTO_V = "fotos2";
-const fotoCache = store.get(FOTO_V, {});
-const fotoPending = {};
-const fotoStatus = { ok: 0, vazio: 0, erro: 0, ultimoErro: "" };
-const TIPO_BUSCA = { vinicola: "vineyard Brazil", wine_bar: "wine glasses", restaurante: "comida mineira", queijaria: "queijo minas artesanal",
-  azeite: "olive grove", cachoeira: "cachoeira Minas Gerais", mirante: "Serra da Mantiqueira", atracao: "fazenda de café", hospedagem: "Serra da Mantiqueira chalé", origem: "Serra da Mantiqueira" };
-function cidadeBusca(c = "") { const [nome, uf] = c.split(",").map((s) => s.trim()); return nome ? `${nome} ${uf === "MG" ? "Minas Gerais" : uf === "SP" ? "São Paulo" : ""}`.trim() : ""; }
-async function buscaCommons(q) {
-  if (fotoCache[q] !== undefined) return fotoCache[q];
-  if (fotoPending[q]) return fotoPending[q];
-  const url = "https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrnamespace=6&gsrlimit=12" +
-    "&gsrsearch=" + encodeURIComponent(q) + "&prop=imageinfo&iiprop=url|extmetadata|size|mime&iiurlwidth=1400";
-  const strip = (h) => (h || "").replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
-  fotoPending[q] = fetch(url).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).then((j) => {
-    const pages = Object.values(j?.query?.pages || {}).sort((a, b) => (a.index || 0) - (b.index || 0));
-    return pages.map((p) => p.imageinfo?.[0]).filter((i) => i && /image\/(jpeg|png|webp)/.test(i.mime || "") && i.width >= 800 && i.width >= i.height * 0.9)
-      .map((i) => ({ src: i.thumburl || i.url, autor: strip(i.extmetadata?.Artist?.value) || "Autor desconhecido", licenca: strip(i.extmetadata?.LicenseShortName?.value), pagina: i.descriptionurl }));
-  }).then((lista) => { fotoCache[q] = lista; store.set(FOTO_V, fotoCache); lista.length ? fotoStatus.ok++ : fotoStatus.vazio++; return lista; })
-    .catch((err) => { fotoStatus.erro++; fotoStatus.ultimoErro = String(err && err.message || err); return null; }) // erro de rede: não guarda, tenta de novo depois
-    .finally(() => { delete fotoPending[q]; });
-  return fotoPending[q];
-}
-function hashStr(s) { let h = 0; for (const c of s) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h; }
-async function buscarFoto(termos, seed) {
-  for (const [i, q] of termos.entries()) {
-    if (!q) continue;
-    const lista = await buscaCommons(q);
-    if (lista && lista.length) {
-      // termo exato: primeira foto; termos genéricos: varia pela semente para não repetir a mesma imagem
-      const f = i === 0 ? lista[0] : lista[hashStr(seed) % lista.length];
-      return { ...f, ilustrativa: i > 0 };
-    }
-  }
-  return null;
-}
-function fotoHTML(q, t, cidade = "", seed = "") {
+/* ---------- Fotos ---------- */
+// Só fotos verificadas: cada lugar pode ter "imagem": { src, autor, licenca, pagina } em data/roteiros.json.
+// Sem foto verificada, o app mostra uma capa ilustrada no tom do tipo de lugar (nunca uma imagem aleatória).
+const ICONE_TIPO = {
+  vinicola: '<path d="M8 3h8l-.5 6a3.5 3.5 0 0 1-7 0L8 3zM12 12.5V20M8.5 20h7"/>',
+  wine_bar: '<path d="M8 3h8l-.5 6a3.5 3.5 0 0 1-7 0L8 3zM12 12.5V20M8.5 20h7"/>',
+  restaurante: '<path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M16 3c-2 1-3 4-3 7h3v11"/>',
+  queijaria: '<path d="M3 15 14 5l7 6v6H3v-2zM3 15h18M9 13.5h.01M14 15.5h.01M17 12.5h.01"/>',
+  azeite: '<path d="M12 21c-4 0-6-4-4-8l4-8 4 8c2 4 0 8-4 8z"/>',
+  cachoeira: '<path d="M4 4h16M7 4v9c0 2-1 3-1 5M12 4v12M17 4v9c0 2 1 3 1 5M4 20c2-1 4 1 6 0s4 1 6 0 4 1 4 0"/>',
+  mirante: '<path d="m3 19 6-9 4 5 3-4 5 8H3z"/>',
+  atracao: '<path d="M4 10 12 4l8 6M6 10v9h12v-9M10 19v-5h4v5"/>',
+  hospedagem: '<path d="M3 20V9l9-5 9 5v11M3 20h18M9 20v-6h6v6"/>',
+  origem: '<path d="m3 19 6-9 4 5 3-4 5 8H3z"/>',
+};
+function fotoHTML(img, t) {
   const cor = tipo(t).hex;
-  const termos = [q, cidadeBusca(cidade), "Serra da Mantiqueira", TIPO_BUSCA[t]].filter(Boolean);
-  return `<div class="photo" style="--ph:${cor}33" data-termos="${esc(JSON.stringify([...new Set(termos)]))}" data-seed="${esc(seed || q || "")}" data-foto="${esc(q || "")}" data-cor="${cor}"></div>`;
+  if (img && img.src) {
+    return `<div class="photo" style="--ph:${cor}33"><img src="${esc(img.src)}" alt="" loading="lazy" decoding="async" onload="this.classList.add('loaded')"></div>`;
+  }
+  return `<div class="photo capa" style="--ph:${cor}"><svg viewBox="0 0 24 24" aria-hidden="true">${ICONE_TIPO[t] || ICONE_TIPO.mirante}</svg></div>`;
 }
-const fotoLugar = (p) => fotoHTML(p.foto, p.tipo, p.cidade, p.id);
-function hidratarFotos(root = document) {
-  root.querySelectorAll(".photo[data-termos]:not([data-ok])").forEach(async (el) => {
-    el.dataset.ok = "1";
-    let termos = []; try { termos = JSON.parse(el.dataset.termos); } catch {}
-    const f = await buscarFoto(termos, el.dataset.seed);
-    if (!f) { el.classList.add("fallback"); el.style.setProperty("--ph", el.dataset.cor); return; }
-    const img = new Image();
-    img.alt = ""; img.decoding = "async"; img.referrerPolicy = "no-referrer"; img.src = f.src;
-    img.onload = () => img.classList.add("loaded");
-    img.onerror = () => { el.classList.add("fallback"); el.style.setProperty("--ph", el.dataset.cor); img.remove(); };
-    el.appendChild(img);
-    const txt = `Foto: ${f.autor}${f.licenca ? " · " + f.licenca : ""} · Wikimedia Commons${f.ilustrativa ? " · ilustrativa" : ""}`;
-    const cred = el.parentElement?.querySelector(":scope > .photo-credit");
-    if (cred) cred.textContent = txt;
-    const credLine = el.closest(".panel")?.querySelector("[data-credito]");
-    if (credLine) credLine.innerHTML = `Foto: <a href="${esc(f.pagina)}" target="_blank" rel="noopener">${esc(f.autor)}</a>${f.licenca ? " · " + esc(f.licenca) : ""} · Wikimedia Commons.${f.ilustrativa ? " Imagem ilustrativa da região." : ""}`;
-  });
-}
+const CENA_SERRA = `<div class="photo cena"><svg viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <defs><linearGradient id="ceu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E9C9A0"/><stop offset=".55" stop-color="#C98E62"/><stop offset="1" stop-color="#8E5A3E"/></linearGradient></defs>
+  <rect width="1200" height="600" fill="url(#ceu)"/><circle cx="640" cy="200" r="50" fill="#F3DDB8" opacity=".9"/>
+  <path d="M0 330 140 250 260 300 420 200 560 280 700 210 860 290 1000 230 1200 300V600H0z" fill="#A4704F" opacity=".85"/>
+  <path d="M0 390 180 300 330 370 480 290 640 360 800 300 980 380 1200 320V600H0z" fill="#7E4F3A"/>
+  <path d="M0 450 160 390 340 440 520 380 700 450 900 400 1080 450 1200 420V600H0z" fill="#5B3A2C"/>
+  <path d="M0 520 220 470 420 510 640 465 860 515 1060 480 1200 500V600H0z" fill="#3A2820"/>
+</svg></div>`;
+const fotoLugar = (p) => fotoHTML(p.imagem, p.tipo);
+const creditoFoto = (img) => img && img.src ? `Foto: ${img.pagina ? `<a href="${esc(img.pagina)}" target="_blank" rel="noopener">${esc(img.autor || "autor")}</a>` : esc(img.autor || "")}${img.licenca ? " · " + esc(img.licenca) : ""}${img.ilustrativa ? " · paisagem da região" : ""}` : "";
+function hidratarFotos() {}
 
 /* ---------- Google Maps ---------- */
 const ll = (p) => `${p.lat},${p.lng}`;
@@ -145,8 +117,8 @@ function viewRoteiro() {
   const pern = dia.pernoite ? lugar(dia.pernoite) : null;
   const html = `
   <section class="hero">
-    ${fotoHTML(r.foto, "mirante", "", r.id)}
-    <span class="photo-credit"></span>
+    ${(r.imagem ? fotoHTML(r.imagem, "mirante") : CENA_SERRA)}
+    <span class="photo-credit">${creditoFoto(r.imagem)}</span>
     <div class="hero-content">
       <div class="eyebrow">${esc(r.subtitulo)}</div>
       <h1>${esc(r.titulo === "6 dias" ? "Seis dias na Mantiqueira" : r.titulo)}</h1>
@@ -217,6 +189,25 @@ function stopHTML(s, i) {
   </li>`;
 }
 
+/* ---------- Rotas pelas estradas (OSRM, guardadas no aparelho para uso offline) ---------- */
+const ROTA_V = "rotas1";
+const rotaCache = store.get(ROTA_V, {});
+async function rotaPelasEstradas(pts) {
+  if (pts.length < 2) return null;
+  const chave = pts.map((p) => `${p.lng},${p.lat}`).join(";");
+  if (rotaCache[chave]) return rotaCache[chave];
+  try {
+    const r = await fetch(`https://router.project-osrm.org/route/v1/driving/${chave}?overview=full&geometries=geojson&steps=false`);
+    const j = await r.json();
+    if (j.code !== "Ok") return null;
+    const passo = Math.max(1, Math.floor(j.routes[0].geometry.coordinates.length / 1500));
+    const coords = j.routes[0].geometry.coordinates.filter((_, i, a) => i % passo === 0 || i === a.length - 1).map(([x, y]) => [+y.toFixed(5), +x.toFixed(5)]);
+    rotaCache[chave] = coords;
+    try { store.set(ROTA_V, rotaCache); } catch {}
+    return coords;
+  } catch { return null; }
+}
+
 /* ---------- Mapa ---------- */
 let mapas = {};
 function desenharMapa(elId, dias) {
@@ -232,9 +223,13 @@ function desenharMapa(elId, dias) {
   const vistos = new Map();
   dias.forEach((dia) => {
     const pts = pontosDoDia(dia);
-    const linha = pts.map((p) => [p.lat, p.lng]);
-    L.polyline(linha, { color: "#B5603A", weight: 4, opacity: .85, dashArray: "1 8", lineCap: "round" }).addTo(map);
-    L.polyline(linha, { color: "#B5603A", weight: 2, opacity: .5 }).addTo(map);
+    const reta = L.polyline(pts.map((p) => [p.lat, p.lng]), { color: "#B5603A", weight: 2, opacity: .45, dashArray: "2 8", lineCap: "round" }).addTo(map);
+    rotaPelasEstradas(pts).then((coords) => {
+      if (!coords || !mapas[elId] || mapas[elId] !== map) return;
+      map.removeLayer(reta);
+      L.polyline(coords, { color: "#FFFDF9", weight: 7, opacity: .9 }).addTo(map);
+      L.polyline(coords, { color: "#B5603A", weight: 4, opacity: .95 }).addTo(map);
+    });
   });
   let n = 0;
   dias.forEach((dia) => dia.paradas.forEach((s) => {
@@ -266,7 +261,7 @@ function viewMapa() {
       <button class="btn" id="kml">Exportar KML</button>
     </div>
     <div id="map" role="region" aria-label="Mapa do roteiro"></div>
-    <p class="lede" style="margin-top:12px;font-size:13px">As linhas ligam as paradas na ordem do roteiro. O Google Maps calcula o caminho pelas estradas. O KML importa todos os pontos no Google My Maps.</p>
+    <p class="lede" style="margin-top:12px;font-size:13px">O traçado segue as estradas e fica guardado no aparelho para usar sem internet. Sem conexão na primeira vez, aparece uma linha pontilhada entre as paradas. O KML importa todos os pontos no Google My Maps.</p>
   </div>`;
   $("#map-dia").onchange = (e) => { store.set("mapaDia:" + r.id, e.target.value); viewMapa(); };
   $("#kml").onclick = () => exportarKML(r);
@@ -329,11 +324,11 @@ function viewMais() {
     <p class="lede">Previsão do tempo, controle de gastos, reservas e contatos, e o diário de vinhos e queijos entram na versão completa.</p>
     <h3 class="section-title" style="font-size:32px">Versão do app</h3>
     <div class="list">
-      <div style="padding:16px 18px;font-size:15px">Versão ${APP_VERSAO}<small style="color:var(--muted);display:block">Buscas de fotos nesta sessão: ${fotoStatus.ok} com foto, ${fotoStatus.vazio} sem resultado, ${fotoStatus.erro} com erro${fotoStatus.ultimoErro ? " (" + esc(fotoStatus.ultimoErro) + ")" : ""}</small></div>
+      <div style="padding:16px 18px;font-size:15px">Versão ${APP_VERSAO}</div>
       <button id="atualizar">Forçar atualização<small>Apaga o cache do app e baixa a versão mais nova. Suas marcações de feito continuam salvas.</small></button>
     </div>
     <h3 class="section-title" style="font-size:32px">Créditos</h3>
-    <p class="lede">Fotos do Wikimedia Commons, com autor e licença em cada imagem; quando não há foto do próprio lugar, a imagem é ilustrativa da região. Mapa © OpenStreetMap. Conteúdo: matérias da CNN Viagem &amp; Gastronomia, Elle, Catraca Livre, Melhores Destinos e Booking. Preços e notas de novembro de 2026.</p>
+    <p class="lede">Fotos apenas quando verificadas, com autor e licença; os demais lugares usam uma capa ilustrada. Mapa © OpenStreetMap; rotas calculadas pelo OSRM. Conteúdo: matérias da CNN Viagem &amp; Gastronomia, Elle, Catraca Livre, Melhores Destinos e Booking. Preços e notas de novembro de 2026.</p>
   </div>`;
   $("#exp").onclick = () => baixar("mantiqueira-backup.json", JSON.stringify({ feitos: state.feitos, dia: state.dia, roteiro: state.roteiro }, null, 2), "application/json");
   $("#imp").onchange = async (e) => {
@@ -345,7 +340,7 @@ function viewMais() {
       const regs = await navigator.serviceWorker?.getRegistrations?.() || [];
       await Promise.all(regs.map((r) => r.unregister()));
       const ks = await caches.keys(); await Promise.all(ks.map((k) => caches.delete(k)));
-      localStorage.removeItem("mq:fotos"); localStorage.removeItem("mq:" + FOTO_V);
+      ["mq:fotos", "mq:fotos2"].forEach((k) => localStorage.removeItem(k));
     } catch {}
     location.replace(location.pathname + "?v=" + Date.now() + "#/mais");
   };
@@ -375,7 +370,7 @@ function abrirFicha(id) {
         </div>
         ${linhas.length ? `<dl class="info">${linhas.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>` : ""}
         ${p.precisao && p.precisao !== "exata" ? `<p class="credit-line">Localização no mapa ${p.precisao === "cidade" ? "pelo centro da cidade" : "aproximada"}.</p>` : ""}
-        <p class="credit-line" data-credito="${esc(p.foto || "")}"></p>
+        ${p.imagem ? `<p class="credit-line">${creditoFoto(p.imagem)}</p>` : ""}
       </div>
     </div>`;
   sheet.classList.add("open"); sheet.setAttribute("aria-hidden", "false");
