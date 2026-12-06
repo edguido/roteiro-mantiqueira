@@ -1,4 +1,4 @@
-const APP_VERSAO = "6 · 6 dez 2026";
+const APP_VERSAO = "7 · 6 dez 2026";
 const TIPOS = {
   vinicola: { rotulo: "Vinícola", cor: "var(--bordo)", hex: "#6E2639" },
   wine_bar: { rotulo: "Wine bar", cor: "var(--terracota)", hex: "#B5603A" },
@@ -147,7 +147,7 @@ function viewRoteiro() {
           </div>
         </div>
         <ol class="timeline">${dia.paradas.map(stopHTML).join("")}</ol>
-        ${pern ? `<button class="stay" data-lugar="${pern.id}">${fotoLugar(pern)}<div><small>Pernoite</small><strong>${esc(pern.nome)}</strong><div>${pern.nota ? `<span class="score">${String(pern.nota).replace(".", ",")}</span> <small style="display:inline;text-transform:none;letter-spacing:0">${pern.avaliacoes} avaliações no Booking</small>` : ""}</div></div></button>` : ""}
+        ${pern ? `<button class="stay" data-lugar="${pern.id}">${fotoLugar(pern)}<div><small>Pernoite</small><strong>${esc(pern.nome)}</strong><div>${pern.nota ? `<span class="score">${String(pern.nota).replace(".", ",")}</span> <small style="display:inline;text-transform:none;letter-spacing:0">${pern.avaliacoes} avaliações no Booking</small>` : ""}</div></div></button>${altDaCidade(pern.cidade) ? `<button class="alt-link" data-altlink="${altDaCidade(pern.cidade).id}">Outras pousadas e restaurantes em ${esc(pern.cidade.split(",")[0])} →</button>` : ""}` : ""}
       </div>
       <aside class="side-map"><div id="map-mini"></div></aside>
     </div>
@@ -282,7 +282,50 @@ function baixar(nome, conteudo, tipoMime) {
 }
 
 /* ---------- Lugares ---------- */
+/* ---------- Alternativas de hospedagem e restaurantes ---------- */
+function altDaCidade(cidade) {
+  const c = (cidade || "").split(",")[0].trim().toLowerCase();
+  return (DATA.alternativas || []).find((a) => a.cidade.toLowerCase().split(/,| e /).map((x) => x.trim()).includes(c));
+}
+function viewAlternativas() {
+  const alts = DATA.alternativas || [];
+  const atual = alts.find((a) => a.id === store.get("altCidade")) || alts[0];
+  const cidadeNome = atual.cidade.split(",")[0];
+  const booking = (h) => `https://www.booking.com/searchresults.pt-br.html?ss=${encodeURIComponent(h.nome + ", " + atual.cidade.split(" e ")[0])}`;
+  const gmaps = (r) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(r.nome + " " + atual.cidade.split(" e ")[0])}`;
+  return `
+    <p class="lede">Opções extras por cidade, para trocar a pousada ou o jantar. Hospedagens só com nota acima de 9 no Booking. Notas e preços são de dezembro de 2026: confira na hora de reservar.</p>
+    <div class="chips" id="alt-cidades">${alts.map((a) => `<button data-alt="${a.id}" aria-pressed="${a.id === atual.id}">${esc(a.cidade.split(",")[0])}</button>`).join("")}</div>
+    <h3 class="alt-h">Onde ficar em ${esc(cidadeNome)}</h3>
+    <div class="alt-list">${atual.hospedagem.map((h) => `<article class="alt-item">
+      <div class="alt-top"><strong>${esc(h.nome)}</strong><span class="score">${String(h.nota).replace(".", ",")}</span></div>
+      <small>${h.avaliacoes} avaliações no Booking · ${esc(h.preco)}${h.preco.startsWith("a partir") ? " por noite (casal)" : ""}</small>
+      ${h.obs ? `<p>${esc(h.obs)}</p>` : ""}
+      <div class="btn-row"><a class="btn" href="${booking(h)}" target="_blank" rel="noopener">${ICON.link}Ver no Booking</a></div>
+    </article>`).join("")}</div>
+    <h3 class="alt-h">Onde comer em ${esc(cidadeNome)}</h3>
+    ${atual.restaurantes.length ? `<div class="alt-list">${atual.restaurantes.map((r) => `<article class="alt-item">
+      <div class="alt-top"><strong>${esc(r.nome)}</strong>${r.nota ? `<small class="alt-nota">${esc(r.nota)}</small>` : ""}</div>
+      <p>${esc(r.desc)}</p>
+      <div class="btn-row">
+        <a class="btn" href="${gmaps(r)}" target="_blank" rel="noopener">${ICON.map}Mapa</a>
+        ${r.links?.site ? `<a class="btn" href="${esc(r.links.site)}" target="_blank" rel="noopener">${ICON.link}Site</a>` : ""}
+        ${r.links?.instagram ? `<a class="btn" href="${esc(r.links.instagram)}" target="_blank" rel="noopener">${ICON.ig}Instagram</a>` : ""}
+      </div>
+    </article>`).join("")}</div>` : `<p class="lede">Em Alagoa as melhores refeições já estão no roteiro (Dona Inês e as queijarias).</p>`}`;
+}
 function viewLugares() {
+  const aba = store.get("lugaresAba", "roteiro");
+  if (aba === "alt") {
+    $("#view").innerHTML = `<div class="wrap">
+      <h2 class="section-title">Lugares</h2>
+      <div class="seg" id="lug-aba"><button data-aba="roteiro" aria-pressed="false">Do roteiro</button><button data-aba="alt" aria-pressed="true">Alternativas</button></div>
+      ${viewAlternativas()}
+    </div>`;
+    $("#lug-aba").onclick = (e) => { const b = e.target.closest("[data-aba]"); if (b) { store.set("lugaresAba", b.dataset.aba); viewLugares(); } };
+    $("#alt-cidades").onclick = (e) => { const b = e.target.closest("[data-alt]"); if (b) { store.set("altCidade", b.dataset.alt); viewLugares(); } };
+    return;
+  }
   const filtro = store.get("filtroTipo", "todos");
   const q = (store.get("busca", "") || "").toLowerCase();
   const tiposUsados = [...new Set(Object.values(DATA.lugares).map((l) => l.tipo))].filter((t) => t !== "origem");
@@ -291,6 +334,7 @@ function viewLugares() {
     .filter((p) => !q || (p.nome + " " + p.cidade + " " + tipo(p.tipo).rotulo).toLowerCase().includes(q));
   $("#view").innerHTML = `<div class="wrap">
     <h2 class="section-title">Lugares</h2>
+    <div class="seg" id="lug-aba"><button data-aba="roteiro" aria-pressed="true">Do roteiro</button><button data-aba="alt" aria-pressed="false">Alternativas</button></div>
     <p class="lede">Todas as vinícolas, queijarias, cachoeiras, restaurantes e pousadas dos três roteiros.</p>
     <input class="search" type="search" placeholder="Buscar por nome, cidade ou tipo" value="${esc(store.get("busca", ""))}" id="busca">
     <div class="chips">
@@ -300,6 +344,7 @@ function viewLugares() {
     <div class="grid">${lista.map((p) => `<button class="tile" data-lugar="${p.id}">${fotoLugar(p)}<div class="t"><span class="tag" style="--c:${tipo(p.tipo).cor}">${tipo(p.tipo).rotulo}${isDone(p.id) ? " · feito" : ""}</span><h3>${esc(p.nome)}</h3><small>${esc(p.cidade)}</small></div></button>`).join("")}</div>
   </div>`;
   $("#busca").oninput = (e) => { store.set("busca", e.target.value); clearTimeout(viewLugares.t); viewLugares.t = setTimeout(() => { viewLugares(); const b = $("#busca"); b.focus(); b.setSelectionRange(b.value.length, b.value.length); }, 250); };
+  $("#lug-aba").onclick = (e) => { const b = e.target.closest("[data-aba]"); if (b) { store.set("lugaresAba", b.dataset.aba); viewLugares(); } };
   $(".chips").onclick = (e) => { const b = e.target.closest("button[data-t]"); if (!b) return; store.set("filtroTipo", b.dataset.t); viewLugares(); };
   hidratarFotos($("#view"));
 }
@@ -402,6 +447,8 @@ function fecharFicha() {
 
 /* ---------- Eventos globais ---------- */
 document.addEventListener("click", (e) => {
+  const al = e.target.closest("[data-altlink]");
+  if (al) { store.set("lugaresAba", "alt"); store.set("altCidade", al.dataset.altlink); location.hash = "#/lugares"; return; }
   const chk = e.target.closest("[data-check]");
   if (chk) {
     e.stopPropagation();

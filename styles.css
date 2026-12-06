@@ -214,3 +214,19 @@ img { display: block; max-width: 100%; }
 .ig h3 svg{width:18px;height:18px;stroke:currentColor;stroke-width:1.8;fill:none}
 .ig-frame{display:block;width:100%;max-width:540px;height:560px;border:0;border-radius:14px;background:#fff;margin:0 auto}
 .ig-off{font-size:14px;opacity:.7;margin:0}
+
+/* Alternativas */
+.seg { display: inline-flex; background: var(--sand); border-radius: 999px; padding: 3px; margin: 4px 0 14px; }
+.seg button { border: 0; background: transparent; padding: 8px 16px; border-radius: 999px; font-size: 14px; font-weight: 500; color: var(--muted); cursor: pointer; min-height: 38px; }
+.seg button[aria-pressed="true"] { background: var(--surface); color: var(--ink); box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+.alt-h { font-family: "Cormorant Garamond", Georgia, serif; font-weight: 600; font-size: 24px; margin: 26px 0 12px; }
+.alt-list { display: grid; gap: 12px; }
+@media (min-width: 900px) { .alt-list { grid-template-columns: 1fr 1fr; } }
+.alt-item { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 16px; }
+.alt-top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.alt-top strong { font-size: 16px; }
+.alt-item small { color: var(--muted); font-size: 13px; }
+.alt-item p { margin: 8px 0 0; font-size: 14px; line-height: 1.45; }
+.alt-item .btn-row { margin-top: 12px; }
+.alt-nota { white-space: nowrap; }
+.alt-link { display: block; width: 100%; margin-top: 8px; border: 0; background: none; color: #B5603A; font-size: 14px; font-weight: 500; text-align: left; padding: 8px 2px; cursor: pointer; }

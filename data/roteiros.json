@@ -1,5 +1,5 @@
 {
-  "versao": 6,
+  "versao": 7,
   "lugares": {
     "sp": {
       "nome": "São Paulo",
@@ -781,6 +781,317 @@
         "legenda": "Serra da Mantiqueira",
         "aprovada": "2026-12-06"
       }
+    }
+  ],
+  "alternativas": [
+    {
+      "id": "pinhal",
+      "cidade": "Espírito Santo do Pinhal, SP",
+      "roteiros": [
+        "oeste",
+        "seis"
+      ],
+      "hospedagem": [
+        {
+          "nome": "Vinícola Mirantus",
+          "nota": 9.6,
+          "avaliacoes": 105,
+          "preco": "a partir de R$ 1.143",
+          "obs": "Resort dentro de uma vinícola; para uma noite especial."
+        },
+        {
+          "nome": "Vinícola e Hospedaria Bonventi",
+          "nota": 9.4,
+          "avaliacoes": 140,
+          "preco": "a partir de R$ 1.143",
+          "obs": "Hospedaria na própria vinícola."
+        },
+        {
+          "nome": "Terra de Kurí",
+          "nota": 9.8,
+          "avaliacoes": 135,
+          "preco": "consultar",
+          "obs": "Fazenda de café na Mata Atlântica; jantar harmonizado de 4 tempos às sextas e sábados."
+        },
+        {
+          "nome": "Pousada Rainha da Serra",
+          "nota": 9.6,
+          "avaliacoes": 38,
+          "preco": "a partir de R$ 262",
+          "obs": "Boa relação custo-benefício."
+        },
+        {
+          "nome": "Rota dos Vinhedos",
+          "nota": 9.8,
+          "avaliacoes": 29,
+          "preco": "a partir de R$ 213",
+          "obs": "Casa de hóspedes simples, na rota das vinícolas."
+        },
+        {
+          "nome": "Pousada Vila Alto dos Pinhais",
+          "nota": 9.2,
+          "avaliacoes": 152,
+          "preco": "consultar",
+          "obs": ""
+        }
+      ],
+      "restaurantes": [
+        {
+          "nome": "Rizz Restaurante",
+          "desc": "Risotos e pratos contemporâneos numa casa aconchegante no centro.",
+          "nota": "",
+          "links": {}
+        },
+        {
+          "nome": "Opção Trattoria",
+          "desc": "Casa charmosa no centro, com cardápio à la carte, menu da semana e vinhos da região.",
+          "nota": "",
+          "links": {}
+        },
+        {
+          "nome": "Santa Maria Coffee n'Wine House",
+          "desc": "Café especial e vinhos locais em frente à praça; peça o misto-quente de queijo.",
+          "nota": "",
+          "links": {}
+        },
+        {
+          "nome": "Casa do Ipê Cozinha",
+          "desc": "Pães de fermentação natural e charcutaria da casa. Abre sexta e sábado (café no sábado, jantar na brasa sexta e sábado).",
+          "nota": "",
+          "links": {}
+        },
+        {
+          "nome": "Cave Barthô (wine bar)",
+          "desc": "Mais de 80 rótulos, muitos da Serra dos Encontros. Sexta e sábado; não precisa estar hospedado.",
+          "nota": "",
+          "links": {}
+        },
+        {
+          "nome": "Restaurante Marco Zero (Vinícola Face Norte)",
+          "desc": "Ingredientes de pequenos produtores e massas frescas, dentro da vinícola.",
+          "nota": "",
+          "links": {}
+        }
+      ]
+    },
+    {
+      "id": "andradas",
+      "cidade": "Andradas, MG",
+      "roteiros": [
+        "oeste",
+        "seis"
+      ],
+      "hospedagem": [
+        {
+          "nome": "Chalé Jardim Secreto",
+          "nota": 9.8,
+          "avaliacoes": 10,
+          "preco": "consultar",
+          "obs": "Chalé com poucas avaliações ainda; confira antes de reservar."
+        }
+      ],
+      "restaurantes": [
+        {
+          "nome": "Soberano Steak House",
+          "desc": "Churrascaria mais refinada, famosa pelo filé mignon e pela harmonização com vinhos.",
+          "nota": "Google 4,6 (1.609)",
+          "links": {}
+        },
+        {
+          "nome": "General Beer",
+          "desc": "Cervejaria artesanal ampla com pôr do sol na serra.",
+          "nota": "Google 4,7 (894)",
+          "links": {}
+        },
+        {
+          "nome": "Tradicionalle Pizzaria",
+          "desc": "Pizza de fermentação longa.",
+          "nota": "Google 4,8 (497)",
+          "links": {}
+        },
+        {
+          "nome": "Taverna Restaurante e Panquecaria",
+          "desc": "Ambiente aconchegante e porções generosas.",
+          "nota": "Google 4,6 (423)",
+          "links": {}
+        }
+      ]
+    },
+    {
+      "id": "goncalves",
+      "cidade": "Gonçalves, MG",
+      "roteiros": [
+        "leste",
+        "seis"
+      ],
+      "hospedagem": [
+        {
+          "nome": "Aconchego da Roça",
+          "nota": 9.8,
+          "avaliacoes": 151,
+          "preco": "a partir de R$ 420",
+          "obs": "Só para adultos, café caseiro, perto da Cachoeira do Registro."
+        },
+        {
+          "nome": "Pousada Viver a Pedra",
+          "nota": 9.7,
+          "avaliacoes": 103,
+          "preco": "a partir de R$ 919",
+          "obs": "Mais sofisticada: piscina, bar e chalés com hidro."
+        },
+        {
+          "nome": "Vila Flor Pousada",
+          "nota": 9.5,
+          "avaliacoes": 167,
+          "preco": "a partir de R$ 620",
+          "obs": "Cercada de mata, com banheira e café farto."
+        },
+        {
+          "nome": "Pousada Vitória",
+          "nota": 9.2,
+          "avaliacoes": 267,
+          "preco": "a partir de R$ 585",
+          "obs": "Piscina e vista para as montanhas."
+        }
+      ],
+      "restaurantes": [
+        {
+          "nome": "Sauá (Pousada Bicho do Mato)",
+          "desc": "Cozinha mineira caprichada: tutu, truta, costela. Reserve com 2 dias de antecedência; a estrada de terra é ruim (vá de 4x4).",
+          "nota": "",
+          "links": {}
+        },
+        {
+          "nome": "Cabana Empório e Restaurante",
+          "desc": "Carnes, massas e peixe no centro; o filé ao molho madeira para dois serve três.",
+          "nota": "",
+          "links": {}
+        },
+        {
+          "nome": "Cervejaria 3 Orelhas",
+          "desc": "Cerveja artesanal e petiscos ao ar livre. Só das 11h às 18h.",
+          "nota": "",
+          "links": {
+            "instagram": "https://www.instagram.com/cervejaria3orelhas/"
+          }
+        },
+        {
+          "nome": "Santa Massa",
+          "desc": "Massas, com mesas num jardim.",
+          "nota": "",
+          "links": {}
+        },
+        {
+          "nome": "Bendita Villa",
+          "desc": "Chás, cafés e bolos no centro; boa parada à tarde.",
+          "nota": "",
+          "links": {}
+        }
+      ]
+    },
+    {
+      "id": "sao-bento",
+      "cidade": "São Bento do Sapucaí, SP",
+      "roteiros": [
+        "leste"
+      ],
+      "hospedagem": [
+        {
+          "nome": "Hospedaria Sol & Lua",
+          "nota": 9.9,
+          "avaliacoes": 191,
+          "preco": "a partir de R$ 313",
+          "obs": ""
+        },
+        {
+          "nome": "Pousada Lua Bonita",
+          "nota": 9.6,
+          "avaliacoes": 447,
+          "preco": "a partir de R$ 360",
+          "obs": "A mais avaliada da cidade."
+        },
+        {
+          "nome": "Chalés Suítes Gorjeios da Mantiqueira",
+          "nota": 9.8,
+          "avaliacoes": 49,
+          "preco": "a partir de R$ 718",
+          "obs": "Chalés com vista."
+        },
+        {
+          "nome": "Casa Venâncio",
+          "nota": 9.6,
+          "avaliacoes": 33,
+          "preco": "a partir de R$ 381",
+          "obs": ""
+        }
+      ],
+      "restaurantes": [
+        {
+          "nome": "ÚNIKKO da Mantiqueira",
+          "desc": "Bistrô e wine bar com massas, carnes e fondue, e vinhos premiados da região.",
+          "nota": "Tripadvisor 4,7 (324)",
+          "links": {}
+        },
+        {
+          "nome": "Casa Restaurante & Café",
+          "desc": "Cozinha italiana do chef Luciano Boseggia numa casa antiga.",
+          "nota": "Google 4,5 (178)",
+          "links": {}
+        },
+        {
+          "nome": "Restaurante Trincheira",
+          "desc": "Fogão a lenha, sete pratos de truta e vista da serra. Quinta a domingo.",
+          "nota": "Google 4,4 (872)",
+          "links": {
+            "instagram": "https://www.instagram.com/restaurantetrincheira/"
+          }
+        },
+        {
+          "nome": "Sabor da Serra",
+          "desc": "Comida mineira no fogão a lenha (bufê) e pizza, num casarão do centro.",
+          "nota": "Google 4,6 (4.633)",
+          "links": {
+            "site": "http://www.restaurantesabordaserra.com.br"
+          }
+        },
+        {
+          "nome": "Montanha Bela Vista (Deghust)",
+          "desc": "Pizza no alto da serra com pôr do sol. Reserve para não esperar.",
+          "nota": "Google 4,8 (1.175)",
+          "links": {}
+        }
+      ]
+    },
+    {
+      "id": "alagoa",
+      "cidade": "Alagoa e Maria da Fé, MG",
+      "roteiros": [
+        "seis"
+      ],
+      "hospedagem": [
+        {
+          "nome": "Pousada Maria da Fé",
+          "nota": 9.4,
+          "avaliacoes": 178,
+          "preco": "a partir de R$ 560",
+          "obs": "Em Maria da Fé, cerca de 1h de Alagoa."
+        },
+        {
+          "nome": "Pousada Uai vem ser feliz",
+          "nota": 9.3,
+          "avaliacoes": 31,
+          "preco": "a partir de R$ 343",
+          "obs": "Em Alagoa."
+        },
+        {
+          "nome": "Chalé Vista do Vale Cangalha",
+          "nota": 9.5,
+          "avaliacoes": 13,
+          "preco": "a partir de R$ 266",
+          "obs": "Em Aiuruoca, vizinha de Alagoa."
+        }
+      ],
+      "restaurantes": []
     }
   ]
 }
