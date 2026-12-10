@@ -1,5 +1,5 @@
-const APP_NUM = 10;
-const APP_VERSAO = "10 · 10 dez 2026";
+const APP_NUM = 11;
+const APP_VERSAO = "11 · 10 dez 2026";
 const TIPOS = {
   vinicola: { rotulo: "Vinícola", cor: "var(--bordo)", hex: "#6E2639" },
   wine_bar: { rotulo: "Wine bar", cor: "var(--terracota)", hex: "#B5603A" },
@@ -349,10 +349,40 @@ function altDaCidade(cidade) {
   const c = (cidade || "").split(",")[0].trim().toLowerCase();
   return (DATA.alternativas || []).find((a) => a.cidade.toLowerCase().split(/,| e /).map((x) => x.trim()).includes(c));
 }
+// Vinícolas: as que servem comida (almoço, restaurante, piquenique) vêm primeiro
+const COMIDA_RE = /almo|restaurante|piquenique|menu|harmoniz/i;
+const temComida = (v) => v.experiencias.some((x) => COMIDA_RE.test(x));
+const vinOrdenadas = (a) => [...(a.vinicolas || [])].sort((x, y) => temComida(y) - temComida(x));
+function vinCard(v, cidadeBusca) {
+  const gmaps = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(v.nome.split(" · ")[0] + " " + (v.local || cidadeBusca))}`;
+  const exp = v.experiencias.map((x) => `<span class="exp${COMIDA_RE.test(x) ? " food" : ""}">${esc(x)}</span>`).join("");
+  return `<article class="alt-item vin-item${temComida(v) ? " com-comida" : ""}">
+    <div class="exp-row">${exp}</div>
+    <div class="alt-top"><strong>${esc(v.nome)}</strong></div>
+    ${v.local ? `<small>${esc(v.local)}</small>` : ""}
+    <div class="vin-mesa"><span>${temComida(v) ? "À mesa" : "Na visita"}</span>${esc(v.comida)}</div>
+    ${v.desc ? `<p>${esc(v.desc)}</p>` : ""}
+    <dl class="vin-info">
+      ${v.preco ? `<dt>Preço</dt><dd>${esc(v.preco)}</dd>` : ""}
+      ${v.quando ? `<dt>Quando</dt><dd>${esc(v.quando)}</dd>` : ""}
+      ${v.reserva ? `<dt>Reserva</dt><dd>${esc(v.reserva)}</dd>` : ""}
+      ${v.endereco ? `<dt>Endereço</dt><dd>${esc(v.endereco)}</dd>` : ""}
+      ${v.acesso ? `<dt>Acesso</dt><dd>${esc(v.acesso)}</dd>` : ""}
+    </dl>
+    <div class="btn-row">
+      <a class="btn" href="${gmaps}" target="_blank" rel="noopener">${ICON.map}Mapa</a>
+      ${v.links?.reserva ? `<a class="btn" href="${esc(v.links.reserva)}" target="_blank" rel="noopener">${ICON.link}Reservar</a>` : ""}
+      ${v.links?.site ? `<a class="btn" href="${esc(v.links.site)}" target="_blank" rel="noopener">${ICON.link}Site</a>` : ""}
+      ${v.links?.instagram ? `<a class="btn" href="${esc(v.links.instagram)}" target="_blank" rel="noopener">${ICON.ig}Instagram</a>` : ""}
+    </div>
+  </article>`;
+}
 // Resumo das alternativas da cidade do pernoite, direto no roteiro do dia
 function altResumo(cidade) {
   const a = altDaCidade(cidade); if (!a) return "";
   const nome = esc(a.cidade.split(",")[0]);
+  const vins = vinOrdenadas(a);
+  const vs = vins.slice(0, 3).map((v) => `<li><span>${esc(v.nome.split(" · ")[0])}</span>${temComida(v) ? `<span class="exp food">${esc(v.experiencias[0])}</span>` : ""}</li>`).join("");
   const hs = a.hospedagem.slice(0, 3).map((h) => `<li><span>${esc(h.nome)}</span><span class="score">${String(h.nota).replace(".", ",")}</span></li>`).join("");
   const rs = a.restaurantes.slice(0, 3).map((r) => `<li><span>${esc(r.nome)}</span></li>`).join("");
   return `<section class="alt-box">
@@ -360,8 +390,9 @@ function altResumo(cidade) {
     <div class="alt-cols">
       <div><small>Pousadas (Booking acima de 9)</small><ul>${hs}</ul></div>
       ${rs ? `<div><small>Restaurantes</small><ul>${rs}</ul></div>` : ""}
+      ${vs ? `<div class="alt-vin"><small>Vinícolas com mesa</small><ul>${vs}</ul></div>` : ""}
     </div>
-    <button class="btn dark" data-altlink="${a.id}">Ver todas as ${a.hospedagem.length} pousadas e ${a.restaurantes.length} restaurantes</button>
+    <button class="btn dark" data-altlink="${a.id}">Ver todas: ${a.hospedagem.length} pousadas, ${a.restaurantes.length} restaurantes${vins.length ? ` e ${vins.length} ${vins.length > 1 ? "vinícolas" : "vinícola"}` : ""}</button>
   </section>`;
 }
 function viewAlternativas() {
@@ -389,7 +420,11 @@ function viewAlternativas() {
         ${r.links?.site ? `<a class="btn" href="${esc(r.links.site)}" target="_blank" rel="noopener">${ICON.link}Site</a>` : ""}
         ${r.links?.instagram ? `<a class="btn" href="${esc(r.links.instagram)}" target="_blank" rel="noopener">${ICON.ig}Instagram</a>` : ""}
       </div>
-    </article>`).join("")}</div>` : `<p class="lede">Em Alagoa as melhores refeições já estão no roteiro (Dona Inês e as queijarias).</p>`}`;
+    </article>`).join("")}</div>` : `<p class="lede">Em Alagoa as melhores refeições já estão no roteiro (Dona Inês e as queijarias).</p>`}
+    <h3 class="alt-h">Outras vinícolas perto de ${esc(cidadeNome)}</h3>
+    ${vinOrdenadas(atual).length ? `<p class="lede">Primeiro as que servem comida (almoço, restaurante ou piquenique). Preços e horários de dezembro de 2026: confirme ao reservar.</p>
+    <div class="alt-list">${vinOrdenadas(atual).map((v) => vinCard(v, atual.cidade.split(" e ")[0])).join("")}</div>`
+      : `<p class="lede">Não achamos outra vinícola aberta à visitação perto de Alagoa e Maria da Fé além da Lorenzo, que já está no roteiro.</p>`}`;
 }
 function viewLugares() {
   const aba = store.get("lugaresAba", "roteiro");

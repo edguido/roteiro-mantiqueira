@@ -248,3 +248,18 @@ img { display: block; max-width: 100%; }
 .flex-nota { font-size: 13.5px; color: var(--muted); line-height: 1.5; margin: 2px 0 12px; }
 @media (max-width: 520px) { #flex-reg button { padding: 8px 12px; font-size: 13px; } }
 .flex-rot { display: block; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 2px 0 2px; }
+
+/* v11: vinícolas alternativas com destaque para comida */
+.exp-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.exp { display: inline-block; font-size: 11px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; padding: 4px 9px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); white-space: nowrap; }
+.exp.food { background: var(--terracota); border-color: var(--terracota); color: #fff; }
+.vin-item.com-comida { border-color: color-mix(in srgb, var(--terracota) 45%, var(--line)); }
+.vin-mesa { margin-top: 10px; padding: 10px 12px; border-radius: 12px; background: color-mix(in srgb, var(--terracota) 10%, transparent); font-size: 14px; line-height: 1.45; }
+.vin-mesa span { display: block; font-family: "Cormorant Garamond", Georgia, serif; font-weight: 600; font-size: 17px; color: var(--terracota); margin-bottom: 2px; }
+.vin-item:not(.com-comida) .vin-mesa { background: var(--sand); }
+.vin-item:not(.com-comida) .vin-mesa span { color: var(--muted); }
+.vin-info { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; margin: 10px 0 0; font-size: 13px; }
+.vin-info dt { color: var(--muted); }
+.vin-info dd { margin: 0; }
+.alt-box .alt-vin .exp { font-size: 10px; padding: 3px 7px; }
+@media (min-width: 600px) { .alt-cols:has(.alt-vin) { grid-template-columns: 1fr 1fr 1fr; } }
