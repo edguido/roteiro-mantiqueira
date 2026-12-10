@@ -894,6 +894,22 @@
           }
         },
         {
+          "nome": "Vinícola Floresta São Pedro",
+          "local": "Espírito Santo do Pinhal, SP (dentro da cidade)",
+          "experiencias": [
+            "Almoço",
+            "Degustação harmonizada",
+            "Wine bar"
+          ],
+          "comida": "Degustação com bruschettas e petiscos no wine bar com terraço; almoço de cardápio curto, de inspiração italiana (os croquetes são elogiados).",
+          "desc": "Vinícola pequena e aconchegante, com caminhada no vinhedo e uma lojinha. O Sauvignon Blanc é citado como um dos melhores brancos da região. Tripadvisor 4,9 (33 avaliações).",
+          "preco": "Tour com degustação R$ 180 por pessoa (2022) · um casal relatou cerca de R$ 390 com petiscos",
+          "quando": "Sexta a domingo; fecha cedo (por volta das 17h)",
+          "reserva": "Pelo WhatsApp",
+          "endereco": "Av. Padre Matheus von Herkhuizen, 355",
+          "links": {}
+        },
+        {
           "nome": "Vinícola Amana",
           "local": "Espírito Santo do Pinhal, SP",
           "experiencias": [
@@ -1021,6 +1037,22 @@
         }
       ],
       "vinicolas": [
+        {
+          "nome": "Vinícola Estrada Real",
+          "local": "Caldas, MG (bairro Coroado), cidade vizinha de Andradas",
+          "experiencias": [
+            "Restaurante",
+            "Degustação harmonizada"
+          ],
+          "comida": "Restaurante de cozinha contemporânea e degustação harmonizada de 6 rótulos com delícias mineiras, com visita à cave de espumantes.",
+          "desc": "Tripadvisor 4,9 (131 avaliações), a mais bem avaliada do Sul de Minas no site; tem hospedagem no vinhedo.",
+          "preco": "Consultar",
+          "quando": "Fechada às quintas",
+          "reserva": "Pelo link do Instagram da vinícola",
+          "endereco": "Sítio Carvalho Branco, bairro Coroado",
+          "acesso": "Fica fora de Andradas; confira a distância antes de encaixar no dia",
+          "links": {}
+        },
         {
           "nome": "Vinhos Beloto",
           "local": "Andradas, MG",
