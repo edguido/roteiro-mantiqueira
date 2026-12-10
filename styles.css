@@ -239,3 +239,12 @@ img { display: block; max-width: 100%; }
 .alt-box li { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 7px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
 .alt-box li:last-child { border-bottom: 0; }
 .alt-box .btn { margin-top: 14px; width: 100%; justify-content: center; }
+/* Roteiro flexível (v10) */
+.flex-box { background: var(--surface); border-radius: 18px; padding: 18px 18px 6px; margin: 18px 0 6px; box-shadow: var(--shadow); }
+.flex-box h3 { font-family: "Cormorant", Georgia, serif; font-weight: 600; font-size: 24px; margin: 0 0 10px; }
+.flex-box .seg { display: flex; flex-wrap: wrap; width: fit-content; max-width: 100%; }
+.flex-dias button { min-width: 46px; font-size: 16px; font-variant-numeric: tabular-nums; }
+.flex-unid { align-self: center; padding: 0 12px 0 6px; font-size: 14px; color: var(--muted); }
+.flex-nota { font-size: 13.5px; color: var(--muted); line-height: 1.5; margin: 2px 0 12px; }
+@media (max-width: 520px) { #flex-reg button { padding: 8px 12px; font-size: 13px; } }
+.flex-rot { display: block; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 2px 0 2px; }
