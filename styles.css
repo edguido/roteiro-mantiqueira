@@ -230,3 +230,12 @@ img { display: block; max-width: 100%; }
 .alt-item .btn-row { margin-top: 12px; }
 .alt-nota { white-space: nowrap; }
 .alt-link { display: block; width: 100%; margin-top: 8px; border: 0; background: none; color: #B5603A; font-size: 14px; font-weight: 500; text-align: left; padding: 8px 2px; cursor: pointer; }
+.alt-box { margin-top: 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 18px; }
+.alt-box h3 { font-family: "Cormorant Garamond", Georgia, serif; font-weight: 600; font-size: 24px; margin: 0 0 12px; }
+.alt-cols { display: grid; gap: 14px; }
+@media (min-width: 600px) { .alt-cols { grid-template-columns: 1fr 1fr; } }
+.alt-box small { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .06em; }
+.alt-box ul { list-style: none; margin: 6px 0 0; padding: 0; }
+.alt-box li { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 7px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
+.alt-box li:last-child { border-bottom: 0; }
+.alt-box .btn { margin-top: 14px; width: 100%; justify-content: center; }
