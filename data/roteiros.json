@@ -1,5 +1,5 @@
 {
-  "versao": 9,
+  "versao": 10,
   "lugares": {
     "sp": {
       "nome": "São Paulo",
@@ -1093,5 +1093,132 @@
       ],
       "restaurantes": []
     }
-  ]
+  ],
+  "flexivel": {
+    "titulo": "Flexível",
+    "subtitulo": "Sob medida · de 2 a 6 dias",
+    "rotulos": [
+      "Sex",
+      "Sáb",
+      "Dom",
+      "Seg",
+      "Ter",
+      "Qua"
+    ],
+    "regioes": {
+      "oeste": "Oeste · vinho",
+      "leste": "Leste · natureza"
+    },
+    "blocos": {
+      "pinhal-volta": {
+        "tema": "Guaspari e volta",
+        "paradas": [
+          {
+            "hora": "10:00",
+            "lugar": "guaspari",
+            "carro": "10 min",
+            "nota": "Menu Guaspari com almoço de 5 tempos.",
+            "planoB": "Degustação Vista (R$ 348) e almoço no Merum."
+          },
+          {
+            "hora": "14:30",
+            "lugar": "museu-cafe",
+            "carro": "10 min"
+          },
+          {
+            "hora": "15:30",
+            "lugar": "sp",
+            "carro": "3h30 · ~200 km",
+            "nota": "Volta. Chegada perto das 19h."
+          }
+        ]
+      },
+      "goncalves-volta": {
+        "tema": "Sete Quedas, Artesã e volta",
+        "paradas": [
+          {
+            "hora": "09:00",
+            "lugar": "sete-quedas",
+            "carro": "10 min",
+            "planoB": "Trilha da Pedra do Forno: 1.970 m, ~3 km ida e volta, moderada, com uma pequena via ferrata."
+          },
+          {
+            "hora": "12:00",
+            "lugar": "sabor-sem-freio",
+            "carro": "5 min"
+          },
+          {
+            "hora": "13:30",
+            "lugar": "artesa",
+            "carro": "20 min · terra",
+            "nota": "Visita com degustação. Reserve antes."
+          },
+          {
+            "hora": "15:30",
+            "lugar": "sp",
+            "carro": "3h45 · ~200 km",
+            "nota": "Volta. Chegada perto das 19h15."
+          }
+        ]
+      }
+    },
+    "planos": {
+      "oeste": {
+        "2": [
+          "oeste/sex",
+          "pinhal-volta"
+        ],
+        "3": [
+          "oeste/sex",
+          "oeste/sab",
+          "oeste/dom"
+        ],
+        "4": [
+          "oeste/sex",
+          "oeste/sab",
+          "seis/d3",
+          "leste/dom"
+        ],
+        "5": [
+          "oeste/sex",
+          "oeste/sab",
+          "seis/d3",
+          "seis/d5",
+          "seis/d6"
+        ],
+        "6": [
+          "oeste/sex",
+          "oeste/sab",
+          "seis/d3",
+          "seis/d4",
+          "seis/d5",
+          "seis/d6"
+        ]
+      },
+      "leste": {
+        "2": [
+          "leste/sex",
+          "goncalves-volta"
+        ],
+        "3": [
+          "leste/sex",
+          "leste/sab",
+          "leste/dom"
+        ],
+        "4": [
+          "leste/sex",
+          "leste/sab",
+          "seis/d5",
+          "seis/d6"
+        ],
+        "5": [
+          "leste/sex",
+          "leste/sab",
+          "seis/d4",
+          "seis/d5",
+          "seis/d6"
+        ]
+      }
+    }
+  }
 }

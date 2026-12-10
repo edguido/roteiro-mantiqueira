@@ -1,5 +1,5 @@
-const APP_NUM = 9;
-const APP_VERSAO = "9 · 10 dez 2026";
+const APP_NUM = 10;
+const APP_VERSAO = "10 · 10 dez 2026";
 const TIPOS = {
   vinicola: { rotulo: "Vinícola", cor: "var(--bordo)", hex: "#6E2639" },
   wine_bar: { rotulo: "Wine bar", cor: "var(--terracota)", hex: "#B5603A" },
@@ -34,11 +34,55 @@ const state = {
   roteiro: store.get("roteiro", "oeste"),
   dia: store.get("dia", {}),
   feitos: store.get("feitos", {}),
+  flex: store.get("flex", { dias: 4, regiao: "oeste" }),
 };
 const $ = (s, el = document) => el.querySelector(s);
 const esc = (s = "") => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const lugar = (id) => ({ id, ...DATA.lugares[id] });
-const roteiroAtual = () => DATA.roteiros.find((r) => r.id === state.roteiro) || DATA.roteiros[0];
+const roteiroAtual = () => (state.roteiro === "flex" && DATA.flexivel ? montarFlex() : DATA.roteiros.find((r) => r.id === state.roteiro) || DATA.roteiros[0]);
+
+/* ---------- Roteiro flexível: de 2 a 6 dias, montado com os dias já curados ---------- */
+// Cada duração usa uma sequência de dias de data/roteiros.json ("oeste/sex", "seis/d3"...) ou um bloco próprio do flexível.
+// As sequências foram escolhidas para que o fim de um dia seja o começo do seguinte (mesmas pousadas e tempos de carro).
+const NUM_EXTENSO = ["", "Um", "Dois", "Três", "Quatro", "Cinco", "Seis"];
+const fmtHoras = (t) => { const h = Math.floor(t / 60), m = t % 60; return h ? `${h}h${m ? String(m).padStart(2, "0") : ""}` : `${m} min`; };
+const fmtReais = (v) => "R$ " + (Math.round(v / 100) * 100).toLocaleString("pt-BR");
+function regioesFlex(n) { return Object.keys(DATA.flexivel.planos).filter((k) => DATA.flexivel.planos[k][n]); }
+function montarFlex() {
+  const F = DATA.flexivel;
+  const n = Math.min(6, Math.max(2, +state.flex.dias || 4));
+  const regs = regioesFlex(n);
+  const regiao = regs.includes(state.flex.regiao) ? state.flex.regiao : regs[0];
+  const seq = F.planos[regiao][n];
+  const dias = seq.map((ref, i) => {
+    let base;
+    if (ref.includes("/")) { const [rid, did] = ref.split("/"); base = DATA.roteiros.find((r) => r.id === rid).dias.find((d) => d.id === did); }
+    else base = F.blocos[ref];
+    return { ...base, id: "f" + (i + 1), rotulo: F.rotulos[i], origem: ref };
+  });
+  const minTot = dias.reduce((a, d) => a + d.paradas.reduce((b, s) => b + minutos(s.carro), 0), 0);
+  // Pernoites por cidade, na ordem da viagem
+  const pern = [];
+  dias.forEach((d) => { if (!d.pernoite) return; const c = lugar(d.pernoite).cidade.split(",")[0]; const u = pern[pern.length - 1]; if (u && u.c === c) u.n++; else pern.push({ c, n: 1 }); });
+  // O que fica de fora nas cidades por onde a viagem passa
+  const incl = new Set(dias.flatMap((d) => d.paradas.map((s) => s.lugar)));
+  const cidades = new Set([...incl].map((id) => lugar(id).cidade));
+  const fora = [...new Set(DATA.roteiros.flatMap((r) => r.dias.flatMap((d) => d.paradas.map((s) => s.lugar))))]
+    .filter((id) => !incl.has(id) && cidades.has(lugar(id).cidade) && !["origem", "hospedagem"].includes(lugar(id).tipo));
+  const semanal = n === 3 ? DATA.roteiros.find((r) => r.id === regiao) : null;
+  const noites = n - 1;
+  const capa = (n === 6 ? DATA.roteiros.find((r) => r.id === "seis") : DATA.roteiros.find((r) => r.id === regiao))?.imagem;
+  return {
+    id: `flex-${regiao}-${n}`, flex: true, n, regiao, regioes: regs,
+    titulo: F.titulo, subtitulo: F.subtitulo, imagem: capa,
+    tituloHero: `${NUM_EXTENSO[n]} dias na Mantiqueira`,
+    intro: `Saída sexta às 15h de São Paulo. Pernoites: ${pern.map((p) => `${p.c} (${p.n} ${p.n > 1 ? "noites" : "noite"})`).join(", ")}.`,
+    fora: fora.map((id) => lugar(id).nome),
+    noites, carro: "~" + Math.round(minTot / 60) + "h",
+    custo: semanal ? semanal.custo : `${fmtReais(noites * 1500)}–${fmtReais(noites * 2150).replace("R$ ", "")}`,
+    dias,
+  };
+}
 const diaAtual = (r) => r.dias.find((d) => d.id === state.dia[r.id]) || r.dias[0];
 const tipo = (t) => TIPOS[t] || TIPOS.atracao;
 const isDone = (id) => !!state.feitos[id];
@@ -94,7 +138,8 @@ const amapsLugar = (p) => `https://maps.apple.com/?q=${encodeURIComponent(p.nome
 
 /* ---------- UI: seletor ---------- */
 function renderSelector() {
-  $("#selector").innerHTML = DATA.roteiros.map((r) =>
+  const opcoes = [...DATA.roteiros, ...(DATA.flexivel ? [{ id: "flex", titulo: DATA.flexivel.titulo }] : [])];
+  $("#selector").innerHTML = opcoes.map((r) =>
     `<button role="tab" aria-selected="${r.id === state.roteiro}" data-r="${r.id}">${esc(r.titulo)}</button>`).join("");
   $("#selector").onclick = (e) => {
     const b = e.target.closest("button[data-r]"); if (!b) return;
@@ -123,16 +168,17 @@ function viewRoteiro() {
     <span class="photo-credit">${creditoFoto(r.imagem)}</span>
     <div class="hero-content">
       <div class="eyebrow">${esc(r.subtitulo)}</div>
-      <h1>${esc(r.titulo === "6 dias" ? "Seis dias na Mantiqueira" : r.titulo)}</h1>
+      <h1>${esc(r.tituloHero || (r.titulo === "6 dias" ? "Seis dias na Mantiqueira" : r.titulo))}</h1>
       <p>${esc(r.intro)}</p>
       <div class="facts">
-        <div><b>${r.noites}</b>noites</div>
+        <div><b>${r.noites}</b>${r.noites === 1 ? "noite" : "noites"}</div>
         <div><b>${esc(r.carro)}</b>de carro</div>
         <div><b>${esc(r.custo.replace("R$ ", "R$ "))}</b>para o casal</div>
       </div>
     </div>
   </section>
   <div class="wrap">
+    ${r.flex ? flexPainel(r) : ""}
     <div class="progress-row"><div class="progress"><i style="width:${prog.pct}%"></i></div><span class="progress-label">${prog.feitos} de ${prog.total} feitos</span></div>
     <div class="daytabs" role="tablist" aria-label="Dias">
       ${r.dias.map((d) => `<button role="tab" data-d="${d.id}" aria-selected="${d.id === dia.id}">${esc(d.rotulo)}</button>`).join("")}
@@ -154,6 +200,7 @@ function viewRoteiro() {
     </div>
   </div>`;
   $("#view").innerHTML = html;
+  if (r.flex) ligarFlexPainel(viewRoteiro);
   $("#view").querySelector(".daytabs").onclick = (e) => {
     const b = e.target.closest("button[data-d]"); if (!b) return;
     state.dia[r.id] = b.dataset.d; store.set("dia", state.dia); viewRoteiro();
@@ -161,14 +208,25 @@ function viewRoteiro() {
   hidratarFotos($("#view"));
   if (matchMedia("(min-width: 900px)").matches) desenharMapa("map-mini", [dia]);
 }
+function flexPainel(r) {
+  return `<section class="flex-box" aria-label="Quantos dias você tem">
+    <h3>Quantos dias você tem?</h3>
+    <div class="seg flex-dias" id="flex-dias">${[2, 3, 4, 5, 6].map((n) => `<button data-n="${n}" aria-pressed="${n === r.n}" aria-label="${n} dias">${n}</button>`).join("")}<span class="flex-unid">dias</span></div>
+    ${r.regioes.length > 1 ? `<small class="flex-rot">Começar por</small><div class="seg" id="flex-reg">${r.regioes.map((k) => `<button data-reg="${k}" aria-pressed="${k === r.regiao}">${esc(DATA.flexivel.regioes[k])}</button>`).join("")}</div>` : ""}
+    <p class="flex-nota">${r.n - 1} ${r.n - 1 > 1 ? "noites" : "noite"}, contando a sexta. O roteiro, o mapa e as rotas se ajustam sozinhos.${r.fora.length ? ` Fica de fora nesta duração: ${esc(r.fora.join(", "))}.` : ""}</p>
+  </section>`;
+}
+function ligarFlexPainel(redesenhar) {
+  const salvar = (mud) => { state.flex = { ...state.flex, ...mud }; store.set("flex", state.flex); redesenhar(); };
+  $("#flex-dias")?.addEventListener("click", (e) => { const b = e.target.closest("[data-n]"); if (b) salvar({ dias: +b.dataset.n }); });
+  $("#flex-reg")?.addEventListener("click", (e) => { const b = e.target.closest("[data-reg]"); if (b) salvar({ regiao: b.dataset.reg }); });
+}
 function minutos(txt = "") {
   const h = /(\d+)h(\d+)?/.exec(txt); const m = /(\d+)\s*min/.exec(txt);
   return h ? (+h[1]) * 60 + (+h[2] || 0) : m ? +m[1] : 0;
 }
 function tempoCarroDia(dia) {
-  const t = dia.paradas.reduce((a, s) => a + minutos(s.carro), 0);
-  const h = Math.floor(t / 60), m = t % 60;
-  return h ? `${h}h${m ? String(m).padStart(2, "0") : ""}` : `${m} min`;
+  return fmtHoras(dia.paradas.reduce((a, s) => a + minutos(s.carro), 0));
 }
 function stopHTML(s, i) {
   const p = lugar(s.lugar); const t = tipo(p.tipo);
@@ -250,10 +308,12 @@ function desenharMapa(elId, dias) {
 }
 function viewMapa() {
   const r = roteiroAtual();
-  const sel = store.get("mapaDia:" + r.id, "todos");
+  let sel = store.get("mapaDia:" + r.id, "todos");
+  if (!r.dias.some((d) => d.id === sel)) sel = "todos";
   const dias = sel === "todos" ? r.dias : r.dias.filter((d) => d.id === sel);
   $("#view").innerHTML = `<div class="wrap">
-    <h2 class="section-title">Mapa · ${esc(r.titulo)}</h2>
+    <h2 class="section-title">Mapa · ${esc(r.flex ? `${r.n} dias` : r.titulo)}</h2>
+    ${r.flex ? flexPainel(r) : ""}
     <div class="map-tools">
       <select id="map-dia" aria-label="Escolha o dia">
         <option value="todos">Roteiro inteiro</option>
@@ -265,6 +325,7 @@ function viewMapa() {
     <div id="map" role="region" aria-label="Mapa do roteiro"></div>
     <p class="lede" style="margin-top:12px;font-size:13px">O traçado segue as estradas e fica guardado no aparelho para usar sem internet. Sem conexão na primeira vez, aparece uma linha pontilhada entre as paradas. O KML importa todos os pontos no Google My Maps.</p>
   </div>`;
+  if (r.flex) ligarFlexPainel(viewMapa);
   $("#map-dia").onchange = (e) => { store.set("mapaDia:" + r.id, e.target.value); viewMapa(); };
   $("#kml").onclick = () => exportarKML(r);
   desenharMapa("map", dias);
@@ -273,7 +334,7 @@ function exportarKML(r) {
   const pl = (p) => `<Placemark><name>${esc(p.nome)}</name><description>${esc((tipo(p.tipo).rotulo) + " · " + p.cidade + (p.descricao ? " — " + p.descricao : ""))}</description><Point><coordinates>${p.lng},${p.lat},0</coordinates></Point></Placemark>`;
   const folders = r.dias.map((d) => `<Folder><name>${esc(d.rotulo + " · " + d.tema)}</name>${pontosDoDia(d).map(pl).join("")}
     <Placemark><name>Trajeto ${esc(d.rotulo)}</name><LineString><tessellate>1</tessellate><coordinates>${pontosDoDia(d).map((p) => `${p.lng},${p.lat},0`).join(" ")}</coordinates></LineString></Placemark></Folder>`).join("");
-  const kml = `<?xml version="1.0" encoding="UTF-8"?><kml xmlns="http://www.opengis.net/kml/2.2"><Document><name>Mantiqueira · ${esc(r.titulo)}</name>${folders}</Document></kml>`;
+  const kml = `<?xml version="1.0" encoding="UTF-8"?><kml xmlns="http://www.opengis.net/kml/2.2"><Document><name>Mantiqueira · ${esc(r.flex ? `${r.n} dias` : r.titulo)}</name>${folders}</Document></kml>`;
   baixar(`mantiqueira-${r.id}.kml`, kml, "application/vnd.google-earth.kml+xml");
 }
 function baixar(nome, conteudo, tipoMime) {

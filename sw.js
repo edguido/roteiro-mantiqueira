@@ -1,5 +1,5 @@
 // Versão do app: mude a cada publicação para forçar a atualização
-const VERSION = "mq-v9";
+const VERSION = "mq-v10";
 const SHELL = ["./", "index.html", "styles.css", "app.js", "data/roteiros.json", "manifest.webmanifest"];
 const STATIC = ["vendor/leaflet/leaflet.js", "vendor/leaflet/leaflet.css", "icons/icon.svg", "icons/apple-touch-icon.png",
   "fonts/cormorant-garamond-latin-500-normal.woff2", "fonts/cormorant-garamond-latin-600-normal.woff2",
