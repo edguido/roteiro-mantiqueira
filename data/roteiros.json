@@ -1,5 +1,5 @@
 {
-  "versao": 11,
+  "versao": 12,
   "lugares": {
     "sp": {
       "nome": "São Paulo",
@@ -875,6 +875,41 @@
       ],
       "vinicolas": [
         {
+          "nome": "Vinícola InnVernia",
+          "local": "Espírito Santo do Pinhal, SP",
+          "experiencias": [
+            "Restaurante",
+            "Degustação harmonizada",
+            "Piquenique"
+          ],
+          "comida": "Restaurante e wine bar com cardápio sazonal da chef Mariana Almeida. Degustação harmonizada de 5 vinhos com pratos da chef (cerca de 1h30). Piquenique com pães, queijos artesanais, frios e um vinho da casa, sob um jatobá centenário ou entre as videiras.",
+          "desc": "Vinhos de fermentação natural e sem filtragem, de cultivo biodinâmico (Chardonnay, Pinot Noir, Syrah e espumante). Dá para visitar as ruínas da Fazenda Palmeira, do Barão de Mota Paes.",
+          "preco": "Consultar",
+          "quando": "Restaurante quinta e domingo 10h–17h, sexta e sábado 10h–19h; degustação harmonizada quinta a domingo, às 11h ou 15h",
+          "reserva": "Obrigatória para a degustação harmonizada e o piquenique · WhatsApp (19) 99676-1443",
+          "endereco": "SP-342, 204",
+          "links": {
+            "site": "https://www.innvernia.com/enoturismo/",
+            "instagram": "https://www.instagram.com/innvernia/"
+          }
+        },
+        {
+          "nome": "Vinícola Floresta São Pedro",
+          "local": "Espírito Santo do Pinhal, SP (dentro da cidade)",
+          "experiencias": [
+            "Almoço",
+            "Degustação harmonizada",
+            "Wine bar"
+          ],
+          "comida": "Degustação com bruschettas e petiscos no wine bar com terraço; almoço de cardápio curto, de inspiração italiana (os croquetes são elogiados).",
+          "desc": "Vinícola pequena e aconchegante, com caminhada no vinhedo e uma lojinha. O Sauvignon Blanc é citado como um dos melhores brancos da região. Tripadvisor 4,9 (33 avaliações).",
+          "preco": "Tour com degustação R$ 180 por pessoa (2022) · um casal relatou cerca de R$ 390 com petiscos",
+          "quando": "Sexta a domingo; fecha cedo (por volta das 17h)",
+          "reserva": "Pelo WhatsApp",
+          "endereco": "Av. Padre Matheus von Herkhuizen, 355",
+          "links": {}
+        },
+        {
           "nome": "Vinícola Amana",
           "local": "Espírito Santo do Pinhal, SP",
           "experiencias": [
@@ -1002,6 +1037,22 @@
         }
       ],
       "vinicolas": [
+        {
+          "nome": "Vinícola Estrada Real",
+          "local": "Caldas, MG (bairro Coroado), cidade vizinha de Andradas",
+          "experiencias": [
+            "Restaurante",
+            "Degustação harmonizada"
+          ],
+          "comida": "Restaurante de cozinha contemporânea e degustação harmonizada de 6 rótulos com delícias mineiras, com visita à cave de espumantes.",
+          "desc": "Tripadvisor 4,9 (131 avaliações), a mais bem avaliada do Sul de Minas no site; tem hospedagem no vinhedo.",
+          "preco": "Consultar",
+          "quando": "Fechada às quintas",
+          "reserva": "Pelo link do Instagram da vinícola",
+          "endereco": "Sítio Carvalho Branco, bairro Coroado",
+          "acesso": "Fica fora de Andradas; confira a distância antes de encaixar no dia",
+          "links": {}
+        },
         {
           "nome": "Vinhos Beloto",
           "local": "Andradas, MG",

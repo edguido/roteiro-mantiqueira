@@ -1,5 +1,5 @@
-const APP_NUM = 11;
-const APP_VERSAO = "11 · 10 dez 2026";
+const APP_NUM = 12;
+const APP_VERSAO = "12 · 10 dez 2026";
 const TIPOS = {
   vinicola: { rotulo: "Vinícola", cor: "var(--bordo)", hex: "#6E2639" },
   wine_bar: { rotulo: "Wine bar", cor: "var(--terracota)", hex: "#B5603A" },
