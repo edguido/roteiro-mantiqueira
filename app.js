@@ -1,4 +1,5 @@
-const APP_VERSAO = "7 · 6 dez 2026";
+const APP_NUM = 8;
+const APP_VERSAO = "8 · 10 dez 2026";
 const TIPOS = {
   vinicola: { rotulo: "Vinícola", cor: "var(--bordo)", hex: "#6E2639" },
   wine_bar: { rotulo: "Wine bar", cor: "var(--terracota)", hex: "#B5603A" },
@@ -381,15 +382,7 @@ function viewMais() {
     const f = e.target.files[0]; if (!f) return;
     try { const j = JSON.parse(await f.text()); state.feitos = j.feitos || {}; store.set("feitos", state.feitos); toast("Backup restaurado"); viewMais(); } catch { toast("Arquivo inválido"); }
   };
-  $("#atualizar").onclick = async () => {
-    try {
-      const regs = await navigator.serviceWorker?.getRegistrations?.() || [];
-      await Promise.all(regs.map((r) => r.unregister()));
-      const ks = await caches.keys(); await Promise.all(ks.map((k) => caches.delete(k)));
-      ["mq:fotos", "mq:fotos2"].forEach((k) => localStorage.removeItem(k));
-    } catch {}
-    location.replace(location.pathname + "?v=" + Date.now() + "#/mais");
-  };
+  $("#atualizar").onclick = () => forcarAtualizacao("#/mais");
   $("#reset").onclick = () => { if (confirm("Limpar todas as marcações de feito?")) { state.feitos = {}; store.set("feitos", {}); viewMais(); } };
 }
 
@@ -489,16 +482,42 @@ function route(keepScroll) {
   if (keepScroll) window.scrollTo(0, y);
 }
 
+/* ---------- Atualização ---------- */
+// Apaga service worker e cache do app e recarrega da rede. As marcações de feito (localStorage) continuam.
+async function forcarAtualizacao(hash) {
+  try {
+    const regs = await navigator.serviceWorker?.getRegistrations?.() || [];
+    await Promise.all(regs.map((r) => r.unregister()));
+    const ks = await caches.keys(); await Promise.all(ks.filter((k) => k !== "mq-tiles" && k !== "mq-img").map((k) => caches.delete(k)));
+    ["mq:fotos", "mq:fotos2"].forEach((k) => localStorage.removeItem(k));
+  } catch {}
+  location.replace(location.pathname + "?v=" + Date.now() + (hash || location.hash || ""));
+}
+// Confere na rede (sem cache) se há versão mais nova publicada; se houver, atualiza sozinho uma vez
+async function conferirVersao() {
+  if (!navigator.onLine) return;
+  try {
+    const j = await fetch("version.json?t=" + Date.now(), { cache: "no-store" }).then((r) => r.json());
+    if (j.versao > APP_NUM && localStorage.getItem("mq:auto-atualizou") !== String(j.versao)) {
+      localStorage.setItem("mq:auto-atualizou", String(j.versao));
+      toast("Atualizando para a versão " + j.versao + "…");
+      setTimeout(() => forcarAtualizacao(), 600);
+    }
+  } catch {}
+}
+
 async function init() {
-  DATA = await fetch("data/roteiros.json").then((r) => r.json());
+  DATA = await fetch("data/roteiros.json", { cache: "no-cache" }).then((r) => r.json());
   renderSelector();
   window.addEventListener("hashchange", () => route());
   route();
   if ("serviceWorker" in navigator) {
     const tinha = !!navigator.serviceWorker.controller;
-    navigator.serviceWorker.register("sw.js").then((reg) => reg.update()).catch(() => {});
+    navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).then((reg) => reg.update()).catch(() => {});
     // Quando uma versão nova do app assume, recarrega uma vez para mostrar a atualização
     navigator.serviceWorker.addEventListener("controllerchange", () => { if (tinha && !sessionStorage.getItem("mq:reloaded")) { sessionStorage.setItem("mq:reloaded", "1"); location.reload(); } });
   }
+  conferirVersao();
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") conferirVersao(); });
 }
 init();
