@@ -1,5 +1,5 @@
-const APP_NUM = 8;
-const APP_VERSAO = "8 · 10 dez 2026";
+const APP_NUM = 9;
+const APP_VERSAO = "9 · 10 dez 2026";
 const TIPOS = {
   vinicola: { rotulo: "Vinícola", cor: "var(--bordo)", hex: "#6E2639" },
   wine_bar: { rotulo: "Wine bar", cor: "var(--terracota)", hex: "#B5603A" },
@@ -148,7 +148,7 @@ function viewRoteiro() {
           </div>
         </div>
         <ol class="timeline">${dia.paradas.map(stopHTML).join("")}</ol>
-        ${pern ? `<button class="stay" data-lugar="${pern.id}">${fotoLugar(pern)}<div><small>Pernoite</small><strong>${esc(pern.nome)}</strong><div>${pern.nota ? `<span class="score">${String(pern.nota).replace(".", ",")}</span> <small style="display:inline;text-transform:none;letter-spacing:0">${pern.avaliacoes} avaliações no Booking</small>` : ""}</div></div></button>${altDaCidade(pern.cidade) ? `<button class="alt-link" data-altlink="${altDaCidade(pern.cidade).id}">Outras pousadas e restaurantes em ${esc(pern.cidade.split(",")[0])} →</button>` : ""}` : ""}
+        ${pern ? `<button class="stay" data-lugar="${pern.id}">${fotoLugar(pern)}<div><small>Pernoite</small><strong>${esc(pern.nome)}</strong><div>${pern.nota ? `<span class="score">${String(pern.nota).replace(".", ",")}</span> <small style="display:inline;text-transform:none;letter-spacing:0">${pern.avaliacoes} avaliações no Booking</small>` : ""}</div></div></button>${altResumo(pern.cidade)}` : ""}
       </div>
       <aside class="side-map"><div id="map-mini"></div></aside>
     </div>
@@ -287,6 +287,21 @@ function baixar(nome, conteudo, tipoMime) {
 function altDaCidade(cidade) {
   const c = (cidade || "").split(",")[0].trim().toLowerCase();
   return (DATA.alternativas || []).find((a) => a.cidade.toLowerCase().split(/,| e /).map((x) => x.trim()).includes(c));
+}
+// Resumo das alternativas da cidade do pernoite, direto no roteiro do dia
+function altResumo(cidade) {
+  const a = altDaCidade(cidade); if (!a) return "";
+  const nome = esc(a.cidade.split(",")[0]);
+  const hs = a.hospedagem.slice(0, 3).map((h) => `<li><span>${esc(h.nome)}</span><span class="score">${String(h.nota).replace(".", ",")}</span></li>`).join("");
+  const rs = a.restaurantes.slice(0, 3).map((r) => `<li><span>${esc(r.nome)}</span></li>`).join("");
+  return `<section class="alt-box">
+    <h3>Outras opções em ${nome}</h3>
+    <div class="alt-cols">
+      <div><small>Pousadas (Booking acima de 9)</small><ul>${hs}</ul></div>
+      ${rs ? `<div><small>Restaurantes</small><ul>${rs}</ul></div>` : ""}
+    </div>
+    <button class="btn dark" data-altlink="${a.id}">Ver todas as ${a.hospedagem.length} pousadas e ${a.restaurantes.length} restaurantes</button>
+  </section>`;
 }
 function viewAlternativas() {
   const alts = DATA.alternativas || [];
