@@ -1,5 +1,5 @@
 {
-  "versao": 10,
+  "versao": 11,
   "lugares": {
     "sp": {
       "nome": "São Paulo",
@@ -872,6 +872,91 @@
           "nota": "",
           "links": {}
         }
+      ],
+      "vinicolas": [
+        {
+          "nome": "Vinícola Amana",
+          "local": "Espírito Santo do Pinhal, SP",
+          "experiencias": [
+            "Restaurante",
+            "Degustação harmonizada",
+            "Pôr do sol"
+          ],
+          "comida": "Jardim com cardápio à la carte e restaurante com wine bar. Na visita guiada, 5 taças com tábua de harmonização em sala exclusiva.",
+          "desc": "Fazenda de café, oliveiras e vinhedos nas encostas da serra, no bairro Barthô.",
+          "preco": "Degustação R$ 70 · visita guiada com harmonização R$ 360 por pessoa · pôr do sol R$ 360 para 2",
+          "quando": "Degustação de terça a domingo; visita guiada sexta a domingo (10h30–15h); pôr do sol sexta e sábado",
+          "reserva": "WhatsApp (19) 99842-3261",
+          "links": {
+            "site": "https://vinicolaamana.com.br",
+            "instagram": "https://www.instagram.com/vinicola_amana/",
+            "reserva": "https://www.wine-locals.com/lugares/vinicola-amana"
+          }
+        },
+        {
+          "nome": "Vinícola Face Norte · Restaurante Marco Zero",
+          "local": "Espírito Santo do Pinhal, SP",
+          "experiencias": [
+            "Restaurante",
+            "Degustação"
+          ],
+          "comida": "O Marco Zero fica no centro da propriedade: cozinha de fogo com ingredientes de pequenos produtores da serra, alguns pratos finalizados na hora.",
+          "desc": "Vinhedos, jardins amplos e uma adega para mais de 20 mil garrafas, na estrada Pinhal–Jacutinga.",
+          "preco": "Consultar",
+          "quando": "Consultar",
+          "reserva": "Pela Wine Locals",
+          "links": {
+            "reserva": "https://www.wine-locals.com/lugares/vinicola-face-norte"
+          }
+        },
+        {
+          "nome": "Vinícola Mirantus",
+          "local": "Espírito Santo do Pinhal, SP",
+          "experiencias": [
+            "Piquenique",
+            "Pôr do sol",
+            "Almoço harmonizado (datas especiais)"
+          ],
+          "comida": "Piquenique entre os vinhedos, com redes e tábua de queijos, frios, pães de fermentação natural e azeitonas (vinho à parte). Almoços harmonizados em datas especiais.",
+          "desc": "Vinícola com pousada (nota 9,6 no Booking) e taças com vista para a serra.",
+          "preco": "Piquenique a partir de R$ 160 por pessoa · Brinde ao Entardecer R$ 580 para 2",
+          "quando": "Piquenique sexta a domingo (cerca de 2h); Brinde ao Entardecer sexta e sábado",
+          "reserva": "Pela Wine Locals, 48h antes",
+          "links": {
+            "reserva": "https://www.wine-locals.com/passeios/piquenique-na-vinicola-mirantus"
+          }
+        },
+        {
+          "nome": "Vinícola Pioli",
+          "local": "Jacutinga, MG (vizinha de Pinhal)",
+          "experiencias": [
+            "Degustação harmonizada"
+          ],
+          "comida": "Tour e degustação de 3 ou 5 vinhos com tábua de queijos, no casarão colonial ou no gramado. Dá para comprar mais comida no local.",
+          "desc": "Vinícola do lado mineiro da Serra dos Encontros; o tinto Pretenzioso aparece nas cartas da região.",
+          "preco": "R$ 175 (3 vinhos) ou R$ 255 (5 vinhos) por pessoa",
+          "quando": "Quarta a domingo, saídas das 10h às 14h (cerca de 2h)",
+          "reserva": "Pela Wine Locals",
+          "acesso": "Últimos 2,6 km de terra",
+          "links": {
+            "reserva": "https://www.wine-locals.com/passeios/tour-guiado-e-degustacao-na-vinicola-pioli"
+          }
+        },
+        {
+          "nome": "Vinícola L'Origine",
+          "local": "Santo Antônio do Jardim, SP",
+          "experiencias": [
+            "Degustação"
+          ],
+          "comida": "Só degustação (5 rótulos); a Wine Locals chama de harmonizada, mas não diz o que é servido.",
+          "desc": "Pequena vinícola na cidade vizinha a Pinhal.",
+          "preco": "A partir de R$ 210 por pessoa",
+          "quando": "Sábado e domingo",
+          "reserva": "Pela Wine Locals",
+          "links": {
+            "reserva": "https://www.wine-locals.com/lugares/vinicola-lorigine"
+          }
+        }
       ]
     },
     {
@@ -913,6 +998,21 @@
           "nome": "Taverna Restaurante e Panquecaria",
           "desc": "Ambiente aconchegante e porções generosas.",
           "nota": "Google 4,6 (423)",
+          "links": {}
+        }
+      ],
+      "vinicolas": [
+        {
+          "nome": "Vinhos Beloto",
+          "local": "Andradas, MG",
+          "experiencias": [
+            "Visita com taça"
+          ],
+          "comida": "Sem restaurante: visita guiada com uma taça, sucos e coquetéis. Para comer, fique na Casa Geraldo ou volte a Pinhal.",
+          "desc": "Vinícola familiar de Andradas, com passeio de trenzinho nos fins de semana.",
+          "preco": "Consultar",
+          "quando": "Trenzinho nos fins de semana",
+          "reserva": "Antes, pelo WhatsApp ou Instagram",
           "links": {}
         }
       ]
@@ -987,6 +1087,27 @@
           "nota": "",
           "links": {}
         }
+      ],
+      "vinicolas": [
+        {
+          "nome": "Vinícola Ferreira",
+          "local": "Piranguçu, MG (Altiplano do Baú)",
+          "experiencias": [
+            "Restaurante",
+            "Menu harmonizado",
+            "Degustação"
+          ],
+          "comida": "Restaurante com menu do chef harmonizado com os vinhos da casa (truta na brasa com Gewürztraminer, massa fresca com cogumelos e Pinot Noir, entrecôte com Malbec).",
+          "desc": "Vinhedos entre 1.400 e 1.700 m de altitude; vinhos de altitude premiados. Tour com degustação e chalés entre as videiras.",
+          "preco": "Restaurante $$–$$$ (Tripadvisor 4,4) · garrafas de R$ 150 a R$ 500",
+          "quando": "Quinta a domingo, 10h–16h",
+          "reserva": "Recomendada para a mesa",
+          "acesso": "Fica isolada: o caminho é longo, confira a rota antes",
+          "links": {
+            "site": "https://vinicolaferreira.com.br",
+            "instagram": "https://www.instagram.com/vinicola.ferreira/"
+          }
+        }
       ]
     },
     {
@@ -1060,6 +1181,63 @@
           "nota": "Google 4,8 (1.175)",
           "links": {}
         }
+      ],
+      "vinicolas": [
+        {
+          "nome": "Espaço Essenza Vinícola Boutique",
+          "local": "Santo Antônio do Pinhal, SP",
+          "experiencias": [
+            "Almoço harmonizado",
+            "Restaurante",
+            "Piquenique"
+          ],
+          "comida": "Almoço “imerso no vinhedo e olival” de 3, 5 ou 7 tempos (pães, charcutaria e azeite da casa, massa fresca, queijos da Mantiqueira). Piquenique em bangalô privativo com vista para o vale.",
+          "desc": "Vinhedo e olival no bairro do Rio Preto, na Rota dos Vinhos da Mantiqueira.",
+          "preco": "Almoço R$ 280 (3 tempos), R$ 360 (5) ou R$ 420 (7) por pessoa, sem bebidas · piquenique R$ 590 para 2",
+          "quando": "Restaurante sexta a domingo e feriados; almoço das 12h45 às 17h (chegar até 14h)",
+          "reserva": "Sim, agendamento obrigatório · (12) 99687-3643",
+          "endereco": "Estrada do Barreirinho, 1900",
+          "links": {
+            "instagram": "https://www.instagram.com/espacoessenza.oficial/",
+            "reserva": "https://www.wine-locals.com/lugares/vinicola-essenza"
+          }
+        },
+        {
+          "nome": "Vinícola Raízes do Baú (Fazenda Portal da Luz)",
+          "local": "São Bento do Sapucaí, SP",
+          "experiencias": [
+            "Piquenique",
+            "Degustação"
+          ],
+          "comida": "Piquenique entre os parreirais ou à beira do lago, com vinho, pães, chutney e queijos e frios da região. Empório com petiscos.",
+          "desc": "Vizinha da Villa Santa Maria no Vale do Baú; o tour é conduzido pelos próprios donos e dá para colher frutas no pomar.",
+          "preco": "Piquenique R$ 240 · tour com degustação R$ 205 (por pessoa)",
+          "quando": "Sexta a domingo e feriados, 10h–17h",
+          "reserva": "Sim · (12) 99600-7711",
+          "endereco": "Estrada Municipal José Theotônio Silva, 9400",
+          "links": {
+            "site": "https://vinicolaraizesdobau.com.br",
+            "instagram": "https://www.instagram.com/vinicolafazendaportaldaluz/",
+            "reserva": "https://reservas.fazendaportaldaluz.com.br"
+          }
+        },
+        {
+          "nome": "Vinícola Entre Vilas",
+          "local": "São Bento do Sapucaí, SP",
+          "experiencias": [
+            "Almoço",
+            "Restaurante"
+          ],
+          "comida": "Almoço na vinícola, só com agendamento.",
+          "desc": "No bairro Campo do Serrano, na Rota dos Vinhos da Mantiqueira.",
+          "preco": "Consultar",
+          "quando": "Almoço sexta a domingo, 13h–17h",
+          "reserva": "Obrigatória · (12) 99745-9897",
+          "endereco": "Estrada Major Pereira, km 5,5",
+          "links": {
+            "instagram": "https://www.instagram.com/entrevilas"
+          }
+        }
       ]
     },
     {
@@ -1091,7 +1269,8 @@
           "obs": "Em Aiuruoca, vizinha de Alagoa."
         }
       ],
-      "restaurantes": []
+      "restaurantes": [],
+      "vinicolas": []
     }
   ],
   "flexivel": {
